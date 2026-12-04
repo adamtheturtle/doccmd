@@ -42,6 +42,8 @@ jobs:
         uses: j178/prek-action@v3.1.2
         with:
           prek-version: 0.4.11
+          # Rebuild nixfmt instead of restoring a stale Haskell hook environment.
+          cache: ${{ runner.os != 'Linux' || matrix.hook-stage != 'manual' }}
           extra-args: >-
             --all-files --hook-stage ${{ matrix.hook-stage }} --verbose
         env:

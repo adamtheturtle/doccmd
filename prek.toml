@@ -79,13 +79,13 @@ hooks = [
   {
     id = "file-contents-sorter",
     priority = 110,
-    files = 'spelling_private_dict\.txt$',
+    files = { glob = "**/spelling_private_dict.txt" },
     stages = ["pre-commit"]
   },
   {
     id = "trailing-whitespace",
     priority = 120,
-    exclude = '^tests/test_doccmd/.*\.txt$',
+    exclude = { glob = "tests/test_doccmd/**/*.txt" },
     stages = ["pre-commit"]
   }
 ]
@@ -136,7 +136,7 @@ hooks = [
     name = "hadolint",
     entry = "uv run --group=dev hadolint",
     language = "python",
-    files = "Dockerfile",
+    files = { glob = "Dockerfile" },
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"]
   },
@@ -403,7 +403,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     entry = "uv run --group=dev vale sync",
     language = "python",
     pass_filenames = false,
-    files = '(\.(rst|md)$|^\.vale\.ini$)',
+    files = { glob = ["**/*.{rst,md}", ".vale.ini"] },
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"]
   },
@@ -476,7 +476,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     entry = "uv run --group=dev pyproject-fmt",
     language = "python",
     types_or = ["toml"],
-    files = "pyproject.toml",
+    files = { glob = "**/pyproject.toml" },
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"]
   },
@@ -626,7 +626,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     entry = "uv lock --locked",
     language = "python",
     pass_filenames = false,
-    files = '(^pyproject\.toml$|^uv\.lock$)',
+    files = { glob = ["pyproject.toml", "uv.lock"] },
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"]
   }
