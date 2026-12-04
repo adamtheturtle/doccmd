@@ -38,12 +38,17 @@ jobs:
           enable-cache: true
           cache-dependency-glob: '**/pyproject.toml'
 
+      - name: Configure the nixfmt cache
+        if: runner.os == 'Linux' && matrix.hook-stage == 'manual'
+        run: |
+          cabal user-config update --augment='install-method: copy'
+          # Use a fresh cache path so old Cabal symlinks are not restored.
+          echo "PREK_HOME=$RUNNER_TEMP/prek-nixfmt" >> "$GITHUB_ENV"
+
       - name: Lint
         uses: j178/prek-action@v3.1.2
         with:
           prek-version: 0.4.11
-          # Rebuild nixfmt instead of restoring a stale Haskell hook environment.
-          cache: ${{ runner.os != 'Linux' || matrix.hook-stage != 'manual' }}
           extra-args: >-
             --all-files --hook-stage ${{ matrix.hook-stage }} --verbose
         env:
