@@ -3013,23 +3013,26 @@ def test_skip_with_parallel_workers(tmp_path: Path) -> None:
     with many code blocks, ``skip: next`` directives, and a ``skip:
     start``/``skip: end`` interval is evaluated with
     ``--example-workers`` greater than one. The exact set of non-skipped
-    blocks must execute on every iteration; output ordering may
-    interleave so membership (not ordering) is asserted. The loop shakes
-    out skip-state races such as simplistix/sybil#166.
+    blocks must execute on every iteration. Each block creates its own
+    marker file so concurrent writes to stdout cannot affect the result.
+    The loop shakes out skip-state races such as simplistix/sybil#166.
     """
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
+    markers = tmp_path / "markers"
+    markers.mkdir()
     block_lines: list[str] = []
     expected_run: set[str] = set()
-    expected_skipped: set[str] = set()
 
     def _block(name: str) -> str:
-        """Return an rST code block printing ``name``."""
+        """Return an rST code block that creates a marker."""
+        marker = markers / name
         return textwrap.dedent(
             text=f"""\
             .. code-block:: python
 
-                print("{name}")
+                from pathlib import Path
+                Path({str(object=marker)!r}).touch()
 
             """,
         )
@@ -3042,15 +3045,12 @@ def test_skip_with_parallel_workers(tmp_path: Path) -> None:
         if index in skip_next_indices:
             block_lines.append(".. skip doccmd[all]: next\n\n")
             block_lines.append(_block(name=name))
-            expected_skipped.add(name)
         elif index == skip_start_index:
             block_lines.append(".. skip doccmd[all]: start\n\n")
             block_lines.append(_block(name=name))
-            expected_skipped.add(name)
         elif index == skip_end_index:
             block_lines.append(_block(name=name))
             block_lines.append(".. skip doccmd[all]: end\n\n")
-            expected_skipped.add(name)
         else:
             block_lines.append(_block(name=name))
             expected_run.add(name)
@@ -3074,12 +3074,10 @@ def test_skip_with_parallel_workers(tmp_path: Path) -> None:
             catch_exceptions=False,
         )
         assert result.exit_code == 0, (result.stdout, result.stderr)
-        printed = set(result.stdout.split())
-        assert expected_run <= printed, (expected_run - printed, result.stdout)
-        assert len(expected_skipped & printed) == 0, (
-            expected_skipped & printed,
-            result.stdout,
-        )
+        observed = list(markers.iterdir())
+        assert {marker.name for marker in observed} == expected_run
+        for marker in observed:
+            marker.unlink()
 
 
 def test_bad_skips(tmp_path: Path) -> None:
