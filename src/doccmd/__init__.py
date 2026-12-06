@@ -513,7 +513,7 @@ def _get_file_paths(
 
                 file_paths[new_file_path] = True
 
-    return tuple(file_paths.keys())
+    return list(file_paths)
 
 
 @beartype

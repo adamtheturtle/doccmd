@@ -631,3 +631,16 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   }
 ]
+
+[[repos]]
+repo = "https://github.com/adamtheturtle/no-tuple-returns"
+rev = "2026.12.6"
+hooks = [
+  {
+    id = "no-tuple-returns",
+    files = { glob = "src/**" },
+    types = ["file"],
+    types_or = ["python", "pyi"],
+    stages = ["pre-commit"]
+  }
+]
