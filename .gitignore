@@ -45,7 +45,8 @@ nosetests.xml
 coverage.xml
 *.cover
 .hypothesis/
-.pytest_cache/
+.karva/
+.karva_cache/
 
 # Translations
 *.mo

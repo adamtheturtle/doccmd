@@ -37,10 +37,7 @@ jobs:
           cache-dependency-glob: '**/pyproject.toml'
 
       - name: Run tests
-        run: |
-          # We run tests against "." and not the tests directory as we test the README
-          # and documentation.
-          uv run --group=dev pytest -vvv . --cov --cov-config=pyproject.toml
+        run: uv run --group=dev karva test
         env:
           UV_PYTHON: ${{ matrix.python-version }}
 

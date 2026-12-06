@@ -10,24 +10,19 @@ import uuid
 from collections.abc import Sequence
 from pathlib import Path
 
-import pytest
+import karva
 from ansi.colour import fg
 from ansi.colour.base import Graphic
 from ansi.colour.fx import reset
 from click.testing import CliRunner
-from pytest_regressions.file_regression import FileRegressionFixture
 
 from doccmd import main
 
 PARALLELISM_EXIT_CODE = 2  # CLI exit when parallel writes are disallowed
 
 
-def test_help(file_regression: FileRegressionFixture) -> None:
-    """Expected help text is shown.
-
-    This help text is defined in files.
-    To update these files, run ``pytest`` with the ``--regen-all`` flag.
-    """
+def test_help() -> None:
+    """Expected help text is shown."""
     runner = CliRunner()
     arguments = ["--help"]
     result = runner.invoke(
@@ -37,7 +32,7 @@ def test_help(file_regression: FileRegressionFixture) -> None:
         color=True,
     )
     assert result.exit_code == 0, (result.stdout, result.stderr)
-    file_regression.check(contents=result.output)
+    karva.assert_snapshot(value=result.output)
 
 
 def test_run_command(tmp_path: Path) -> None:
@@ -181,10 +176,10 @@ def test_not_utf_8_file_given(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-@pytest.mark.parametrize(
-    argnames=("fail_on_parse_error_options", "expected_exit_code"),
-    argvalues=[
-        ([], 0),
+@karva.tags.parametrize(
+    arg_names=("fail_on_parse_error_options", "expected_exit_code"),
+    arg_values=[
+        (list[str](), 0),
         (["--fail-on-parse-error"], 1),
     ],
 )
@@ -520,11 +515,11 @@ def test_multiple_files_multiple_types(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("write_to_file_options", "expected_content"),
-    argvalues=[
+@karva.tags.parametrize(
+    arg_names=("write_to_file_options", "expected_content"),
+    arg_values=[
         (
-            [],
+            list[str](),
             textwrap.dedent(
                 text="""\
                 .. code-block:: python
@@ -946,9 +941,9 @@ def test_exit_code(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("language", "expected_extension"),
-    argvalues=[
+@karva.tags.parametrize(
+    arg_names=("language", "expected_extension"),
+    arg_values=[
         ("python", ".py"),
         ("javascript", ".js"),
     ],
@@ -1111,9 +1106,9 @@ def test_given_prefix(tmp_path: Path) -> None:
     assert output_path.name.startswith("myprefix_")
 
 
-@pytest.mark.parametrize(
-    argnames="prefix",
-    argvalues=["../escape", "sub/directory", "sub\\directory", "C:escape"],
+@karva.tags.parametrize(
+    arg_names="prefix",
+    arg_values=["../escape", "sub/directory", "sub\\directory", "C:escape"],
 )
 def test_prefix_cannot_escape_temporary_directory(
     *,
@@ -1147,15 +1142,15 @@ def test_prefix_cannot_escape_temporary_directory(
     ) in result.output
 
 
-@pytest.mark.parametrize(
-    argnames=("template", "expected_pattern"),
-    argvalues=[
-        pytest.param(
+@karva.tags.parametrize(
+    arg_names=("template", "expected_pattern"),
+    arg_values=[
+        karva.param(
             "{prefix}_{unique}{suffix}",
             r"^doccmd_[a-f0-9]{4}\.py$",
             id="minimal-template",
         ),
-        pytest.param(
+        karva.param(
             "test_{prefix}_{source}_line{line}_{unique}{suffix}",
             r"^test_doccmd_example_rst_line1_[a-f0-9]{4}\.py$",
             id="all-placeholders",
@@ -1278,11 +1273,11 @@ def test_empty_exclude_pattern(tmp_path: Path) -> None:
     assert result.output == expected_output
 
 
-@pytest.mark.parametrize(
-    argnames=("command", "expected_message"),
-    argvalues=[
-        pytest.param("", "The command cannot be empty.", id="empty"),
-        pytest.param(
+@karva.tags.parametrize(
+    arg_names=("command", "expected_message"),
+    arg_values=[
+        karva.param("", "The command cannot be empty.", id="empty"),
+        karva.param(
             "'",
             "Malformed command: No closing quotation",
             id="malformed-quoting",
@@ -1331,12 +1326,12 @@ def test_invalid_command(
     assert result.output == expected_output
 
 
-@pytest.mark.parametrize(
-    argnames="template",
-    argvalues=[
-        pytest.param("{prefix}_{unique}", id="missing-suffix"),
-        pytest.param("{prefix}_{{suffix}}", id="escaped-suffix"),
-        pytest.param("{prefix}_{unique}.txt", id="literal-extension"),
+@karva.tags.parametrize(
+    arg_names="template",
+    arg_values=[
+        karva.param("{prefix}_{unique}", id="missing-suffix"),
+        karva.param("{prefix}_{{suffix}}", id="escaped-suffix"),
+        karva.param("{prefix}_{unique}.txt", id="literal-extension"),
     ],
 )
 def test_template_requires_suffix_placeholder(
@@ -1381,12 +1376,12 @@ def test_template_requires_suffix_placeholder(
     assert result.output == expected_output
 
 
-@pytest.mark.parametrize(
-    argnames="template",
-    argvalues=[
-        pytest.param("{prefix}_{suffix", id="unclosed-brace"),
-        pytest.param("{prefix.foo}{suffix}", id="attribute-access"),
-        pytest.param("{line[0]}{suffix}", id="item-access"),
+@karva.tags.parametrize(
+    arg_names="template",
+    arg_values=[
+        karva.param("{prefix}_{suffix", id="unclosed-brace"),
+        karva.param("{prefix.foo}{suffix}", id="attribute-access"),
+        karva.param("{line[0]}{suffix}", id="item-access"),
     ],
 )
 def test_template_malformed_raises_error(
@@ -1431,12 +1426,12 @@ def test_template_malformed_raises_error(
     assert result.output.startswith(expected_prefix)
 
 
-@pytest.mark.parametrize(
-    argnames="template",
-    argvalues=[
-        pytest.param("../victim{suffix}", id="parent-escape"),
-        pytest.param("sub/dir{suffix}", id="path-separator"),
-        pytest.param("/tmp/evil{suffix}", id="absolute-path"),  # noqa: S108
+@karva.tags.parametrize(
+    arg_names="template",
+    arg_values=[
+        karva.param("../victim{suffix}", id="parent-escape"),
+        karva.param("sub/dir{suffix}", id="path-separator"),
+        karva.param("/tmp/evil{suffix}", id="absolute-path"),  # noqa: S108
     ],
 )
 def test_template_escaping_directory_rejected(
@@ -1715,9 +1710,9 @@ def test_file_given_multiple_times(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames="worker_flag",
-    argvalues=["--example-workers", "--document-workers"],
+@karva.tags.parametrize(
+    arg_names="worker_flag",
+    arg_values=["--example-workers", "--document-workers"],
 )
 def test_workers_requires_no_write_to_file(
     *,
@@ -1752,9 +1747,9 @@ def test_workers_requires_no_write_to_file(
     assert "--no-write-to-file" in result.stderr
 
 
-@pytest.mark.parametrize(
-    argnames="worker_flag",
-    argvalues=["--example-workers", "--document-workers"],
+@karva.tags.parametrize(
+    arg_names="worker_flag",
+    arg_values=["--example-workers", "--document-workers"],
 )
 def test_workers_runs_commands(
     *,
@@ -1799,14 +1794,14 @@ def test_workers_runs_commands(
     assert "From the second block" in result.stdout
 
 
-@pytest.mark.parametrize(
-    argnames="worker_flag",
-    argvalues=["--example-workers", "--document-workers"],
+@karva.tags.parametrize(
+    arg_names="worker_flag",
+    arg_values=["--example-workers", "--document-workers"],
 )
 def test_workers_zero_requires_no_write_when_auto_parallel(
     *,
     tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: karva.MockEnv,
     worker_flag: str,
 ) -> None:
     """
@@ -1841,14 +1836,14 @@ def test_workers_zero_requires_no_write_when_auto_parallel(
     assert "--no-write-to-file" in result.stderr
 
 
-@pytest.mark.parametrize(
-    argnames="worker_flag",
-    argvalues=["--example-workers", "--document-workers"],
+@karva.tags.parametrize(
+    arg_names="worker_flag",
+    arg_values=["--example-workers", "--document-workers"],
 )
 def test_workers_zero_allows_running_when_cpu_is_single(
     *,
     tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: karva.MockEnv,
     worker_flag: str,
 ) -> None:
     """
@@ -1886,7 +1881,7 @@ def test_workers_zero_allows_running_when_cpu_is_single(
 def test_cpu_count_returns_none(
     *,
     tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: karva.MockEnv,
 ) -> None:
     """When os.cpu_count() returns None, workers default to 1."""
     runner = CliRunner()
@@ -1917,9 +1912,9 @@ def test_cpu_count_returns_none(
     assert "CPU count is None" in result.stdout
 
 
-@pytest.mark.parametrize(
-    argnames="worker_flag",
-    argvalues=["--example-workers", "--document-workers"],
+@karva.tags.parametrize(
+    arg_names="worker_flag",
+    arg_values=["--example-workers", "--document-workers"],
 )
 def test_parallel_execution_error(
     *,
@@ -1996,10 +1991,10 @@ def test_document_with_no_examples(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("worker_options", "num_blocks"),
-    argvalues=[
-        ([], 1),  # Single example, no workers
+@karva.tags.parametrize(
+    arg_names=("worker_options", "num_blocks"),
+    arg_values=[
+        (list[str](), 1),  # Single example, no workers
         (["--no-write-to-file", "--example-workers", "1"], 2),  # Sequential
         (
             ["--no-write-to-file", "--example-workers", "2"],
@@ -2046,14 +2041,14 @@ def test_execution_error_handling(
     assert f"Error running command '{non_existent_command}'" in result.stderr
 
 
-@pytest.mark.parametrize(
-    argnames=(
+@karva.tags.parametrize(
+    arg_names=(
         "command",
         "should_succeed",
         "expected_stdout",
         "expected_stderr",
     ),
-    argvalues=[
+    arg_values=[
         ("cat", True, "Only one block", ""),
         (uuid.uuid4().hex, False, "", "Error running command"),
     ],
@@ -2416,10 +2411,10 @@ def test_default_skip_rst(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("fail_on_parse_error_options", "expected_exit_code"),
-    argvalues=[
-        ([], 0),
+@karva.tags.parametrize(
+    arg_names=("fail_on_parse_error_options", "expected_exit_code"),
+    arg_values=[
+        (list[str](), 0),
         (["--fail-on-parse-error"], 1),
     ],
 )
@@ -2471,10 +2466,10 @@ def test_skip_no_arguments(
     assert result.stderr == expected_stderr
 
 
-@pytest.mark.parametrize(
-    argnames=("fail_on_parse_error_options", "expected_exit_code"),
-    argvalues=[
-        ([], 0),
+@karva.tags.parametrize(
+    arg_names=("fail_on_parse_error_options", "expected_exit_code"),
+    arg_values=[
+        (list[str](), 0),
         (["--fail-on-parse-error"], 1),
     ],
 )
@@ -3153,9 +3148,9 @@ def test_empty_file(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("source_newline", "expect_crlf", "expect_cr", "expect_lf"),
-    argvalues=[
+@karva.tags.parametrize(
+    arg_names=("source_newline", "expect_crlf", "expect_cr", "expect_lf"),
+    arg_values=[
         ("\n", False, False, True),
         ("\r\n", True, True, True),
         ("\r", False, True, False),
@@ -3245,7 +3240,7 @@ def test_one_supported_markup_in_another_extension(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(argnames="extension", argvalues=[".unknown", ""])
+@karva.tags.parametrize(arg_names="extension", arg_values=[".unknown", ""])
 def test_unknown_file_suffix(*, extension: str, tmp_path: Path) -> None:
     """An error is shown when the file suffix is not known."""
     runner = CliRunner()
@@ -3587,11 +3582,11 @@ def test_custom_norg_extension(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("group_padding_options", "expect_padding"),
-    argvalues=[
-        pytest.param(["--pad-groups"], True, id="pad-groups"),
-        pytest.param(["--no-pad-groups"], False, id="no-pad-groups"),
+@karva.tags.parametrize(
+    arg_names=("group_padding_options", "expect_padding"),
+    arg_values=[
+        karva.param(["--pad-groups"], True, id="pad-groups"),
+        karva.param(["--no-pad-groups"], False, id="no-pad-groups"),
     ],
 )
 def test_group_mdx_by_attribute(
@@ -3907,14 +3902,14 @@ def test_group_mdx_by_attribute_only_mdx_files(
     assert result.stdout == expected_output
 
 
-@pytest.mark.parametrize(
-    argnames=(
+@karva.tags.parametrize(
+    arg_names=(
         "fail_on_group_write_options",
         "expected_exit_code",
         "message_colour",
     ),
-    argvalues=[
-        ([], 1, fg.red),
+    arg_values=[
+        (list[str](), 1, fg.red),
         (["--fail-on-group-write"], 1, fg.red),
         (["--no-fail-on-group-write"], 0, fg.yellow),
     ],
@@ -4190,10 +4185,10 @@ def test_group_mdx_by_attribute_default_markers_in_rst(
     assert result.stdout == expected_output
 
 
-@pytest.mark.parametrize(
-    argnames=("fail_on_parse_error_options", "expected_exit_code"),
-    argvalues=[
-        ([], 0),
+@karva.tags.parametrize(
+    arg_names=("fail_on_parse_error_options", "expected_exit_code"),
+    arg_values=[
+        (list[str](), 0),
         (["--fail-on-parse-error"], 1),
     ],
 )
@@ -4497,9 +4492,9 @@ def test_custom_myst_file_suffixes(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("options", "expected_output"),
-    argvalues=[
+@karva.tags.parametrize(
+    arg_names=("options", "expected_output"),
+    arg_values=[
         # We cannot test the actual behavior of using a pseudo-terminal,
         # as CI (e.g. GitHub Actions) does not support it.
         # Therefore we do not test the `--use-pty yes` option.
@@ -4559,9 +4554,9 @@ def test_pty(
     assert result.stdout.strip() == expected_output
 
 
-@pytest.mark.parametrize(
-    argnames="option",
-    argvalues=[
+@karva.tags.parametrize(
+    arg_names="option",
+    arg_values=[
         "--rst-extension",
         "--myst-extension",
         "--markdown-extension",
@@ -5463,10 +5458,10 @@ def test_multiple_exclude_patterns(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=("fail_on_parse_error_options", "expected_exit_code"),
-    argvalues=[
-        ([], 0),
+@karva.tags.parametrize(
+    arg_names=("fail_on_parse_error_options", "expected_exit_code"),
+    arg_values=[
+        (list[str](), 0),
         (["--fail-on-parse-error"], 1),
     ],
 )
@@ -5517,24 +5512,24 @@ def test_lexing_exception(
     assert result.stderr == expected_stderr
 
 
-@pytest.mark.parametrize(
-    argnames="file_padding_options",
-    argvalues=[
-        [],
+@karva.tags.parametrize(
+    arg_names="file_padding_options",
+    arg_values=[
+        list[str](),
         ["--no-pad-file"],
     ],
 )
-@pytest.mark.parametrize(
-    argnames=("group_marker", "group_marker_options"),
-    argvalues=[
-        ("all", []),
+@karva.tags.parametrize(
+    arg_names=("group_marker", "group_marker_options"),
+    arg_values=[
+        ("all", list[str]()),
         ("custom-marker", ["--group-marker", "custom-marker"]),
     ],
 )
-@pytest.mark.parametrize(
-    argnames=("group_padding_options", "expect_padding"),
-    argvalues=[
-        ([], True),
+@karva.tags.parametrize(
+    arg_names=("group_padding_options", "expect_padding"),
+    arg_values=[
+        (list[str](), True),
         (["--no-pad-groups"], False),
     ],
 )
@@ -5643,14 +5638,14 @@ def test_group_blocks(
     assert result.stderr == ""
 
 
-@pytest.mark.parametrize(
-    argnames=(
+@karva.tags.parametrize(
+    arg_names=(
         "fail_on_group_write_options",
         "expected_exit_code",
         "message_colour",
     ),
-    argvalues=[
-        ([], 1, fg.red),
+    arg_values=[
+        (list[str](), 1, fg.red),
         (["--fail-on-group-write"], 1, fg.red),
         (["--no-fail-on-group-write"], 0, fg.yellow),
     ],
@@ -5736,14 +5731,14 @@ def test_modify_file_single_group_block(
     assert result.stderr == expected_stderr
 
 
-@pytest.mark.parametrize(
-    argnames=(
+@karva.tags.parametrize(
+    arg_names=(
         "fail_on_group_write_options",
         "expected_exit_code",
         "message_colour",
     ),
-    argvalues=[
-        ([], 1, fg.red),
+    arg_values=[
+        (list[str](), 1, fg.red),
         (["--fail-on-group-write"], 1, fg.red),
         (["--no-fail-on-group-write"], 0, fg.yellow),
     ],
@@ -6266,18 +6261,18 @@ def test_continue_on_error_vs_default_behavior(tmp_path: Path) -> None:
     )
 
 
-@pytest.mark.parametrize(
-    argnames=("group_file_options", "expect_grouped"),
-    argvalues=[
-        pytest.param(["--group-file"], True, id="group-file"),
-        pytest.param(["--no-group-file"], False, id="no-group-file"),
+@karva.tags.parametrize(
+    arg_names=("group_file_options", "expect_grouped"),
+    arg_values=[
+        karva.param(["--group-file"], True, id="group-file"),
+        karva.param(["--no-group-file"], False, id="no-group-file"),
     ],
 )
-@pytest.mark.parametrize(
-    argnames=("group_padding_options", "expect_padding"),
-    argvalues=[
-        pytest.param(["--pad-groups"], True, id="pad-groups"),
-        pytest.param(["--no-pad-groups"], False, id="no-pad-groups"),
+@karva.tags.parametrize(
+    arg_names=("group_padding_options", "expect_padding"),
+    arg_values=[
+        karva.param(["--pad-groups"], True, id="pad-groups"),
+        karva.param(["--no-pad-groups"], False, id="no-pad-groups"),
     ],
 )
 def test_group_file(
