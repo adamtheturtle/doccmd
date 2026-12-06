@@ -345,7 +345,7 @@ def _validate_template(
     return value
 
 
-# The markup SDK's language definitions contain tuple fields.
+# The markup language definitions contain tuple fields.
 @beartype
 def _get_markup_language(  # noqa: NTR001
     *,
