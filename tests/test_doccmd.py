@@ -3014,7 +3014,7 @@ def test_skip_with_parallel_workers(tmp_path: Path) -> None:
     start``/``skip: end`` interval is evaluated with
     ``--example-workers`` greater than one. The exact set of non-skipped
     blocks must execute on every iteration. Each block creates its own
-    marker file so concurrent writes to stdout cannot affect the result.
+    marker file so interleaved command output cannot affect the result.
     The loop shakes out skip-state races such as simplistix/sybil#166.
     """
     runner = CliRunner()
