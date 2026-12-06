@@ -49,11 +49,11 @@ Run lint tools either by committing, or with:
 Running tests
 -------------
 
-Run ``pytest``:
+Run the tests and branch coverage checks:
 
 .. code-block:: console
 
-   $ pytest
+   $ uv run --group=dev karva test
 
 Documentation
 -------------

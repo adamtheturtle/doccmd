@@ -1,3 +1,6 @@
+---
+source: test_doccmd.py:35::test_help
+---
 Usage: doccmd [OPTIONS] [DOCUMENT_PATHS]...
 
   Run commands against code blocks in the given documentation files.

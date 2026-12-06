@@ -85,7 +85,7 @@ hooks = [
   {
     id = "trailing-whitespace",
     priority = 120,
-    exclude = { glob = "tests/test_doccmd/**/*.txt" },
+    exclude = { glob = "tests/snapshots/**/*.snap" },
     stages = ["pre-commit"]
   }
 ]

@@ -66,6 +66,7 @@ dev = [
     # hadolint is not available on Windows.
     "hadolint-bin==2.15.1; sys_platform!='win32'",
     "interrogate==1.7.0",
+    "karva==0.0.1a14; python_version<'3.16'",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1",
     "mypy-strict-kwargs==2026.10.19",
@@ -81,9 +82,6 @@ dev = [
     "pyrefly==1.5.1",
     "pyright==1.1.414",
     "pyroma==5.0.1",
-    "pytest==9.2.0",
-    "pytest-cov==7.1.0",
-    "pytest-regressions==2.11.0",
     "pyyaml==6.0.4",
     "ruff==0.17.6",
     # We add shellcheck-py not only for shell scripts and shell code blocks,
@@ -451,25 +449,6 @@ analysis.respect-type-ignore-comments = false
 analysis.strict-equality-semantics = true
 analysis.strict-generic-narrowing = true
 
-[tool.pytest]
-log_cli = true
-xfail_strict = true
-
-[tool.coverage]
-run.source = [ "src/", "tests" ]
-run.omit = [
-    "src/*/_setuptools_scm_version.py",
-    "src/doccmd/__main__.py",
-]
-run.branch = true
-report.fail_under = 100
-report.exclude_also = [
-    "@overload",
-    "class .*\\bProtocol\\):",
-    "if TYPE_CHECKING:",
-]
-report.show_missing = true
-
 [tool.towncrier]
 # Write the same native Markdown file used by documentation and GitHub releases.
 directory = "newsfragments"
@@ -480,6 +459,21 @@ single_file = false
 # Reject invalid fragment names instead of silently losing release entries.
 ignore = [ ".gitkeep" ]
 type = [ { directory = "change", name = "Changes", showcontent = true } ]
+
+[tool.karva]
+profile.default.coverage.sources = [ "src/", "tests" ]
+profile.default.coverage.omit = [
+    "src/*/_setuptools_scm_version.py",
+    "src/doccmd/__main__.py",
+]
+profile.default.coverage.branch = true
+profile.default.coverage.fail-under = 100
+profile.default.coverage.exclude-lines = [
+    "@overload",
+    "class .*\\bProtocol\\):",
+    "if TYPE_CHECKING:",
+]
+profile.default.coverage.report = "term-missing"
 
 [tool.mypy_strict_kwargs]
 # `relative_to` and `is_relative_to` have `other` parameter that is
