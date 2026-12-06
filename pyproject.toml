@@ -73,6 +73,7 @@ dev = [
     "myst-parser==5.2.0",
     "no-defaults==2026.9.1",
     "no-tuple-returns==2026.12.6",
+    "patch-linter==1.0.0",
     "prek==0.5.12",
     "pydocstringformatter==1.0.0",
     "pydocstyle==6.3",
