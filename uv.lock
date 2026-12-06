@@ -528,6 +528,7 @@ dev = [
     { name = "mypy-strict-kwargs" },
     { name = "myst-parser" },
     { name = "no-defaults" },
+    { name = "no-tuple-returns" },
     { name = "prek" },
     { name = "pydocstringformatter" },
     { name = "pydocstyle" },
@@ -599,6 +600,7 @@ dev = [
     { name = "mypy-strict-kwargs", specifier = "==2026.10.19" },
     { name = "myst-parser", specifier = "==5.2.0" },
     { name = "no-defaults", specifier = "==2026.9.1" },
+    { name = "no-tuple-returns", specifier = "==2026.12.6" },
     { name = "prek", specifier = "==0.5.12" },
     { name = "pydocstringformatter", specifier = "==1.0.0" },
     { name = "pydocstyle", specifier = "==6.3" },
@@ -1351,6 +1353,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/ee/7f/d167db7f3500793bbaa730710dea7eceab47e0ddb748c040aaa7b3892e36/no_defaults-2026.9.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:84807575eca53f72547a0d03ab518d8ef34541698ccc9c3114e8671469f07a49", size = 2669892, upload-time = "2026-09-01T10:32:07.637Z" },
     { url = "https://files.pythonhosted.org/packages/c7/af/4e98e63a8fd6ce61a21493b094078d675d678447049686868b5877edc726/no_defaults-2026.9.1-py3-none-manylinux_2_39_x86_64.whl", hash = "sha256:898c2fbf07992438b1a50f21f42d4cf6109cd2a2887d975b3bb36c1d2aa3f5c4", size = 2905390, upload-time = "2026-09-01T10:32:09.595Z" },
     { url = "https://files.pythonhosted.org/packages/12/fa/3486fe771b5e76cfca6a7a3c1ccb9c81c08881cfae5aea8f766aff6af05b/no_defaults-2026.9.1-py3-none-win_amd64.whl", hash = "sha256:7ac612f2d54a157e3888ff9cdbd3e8e8d8a3901212a6e7efe32a3ae6870654a1", size = 2616576, upload-time = "2026-09-01T10:32:11.315Z" },
+]
+
+[[package]]
+name = "no-tuple-returns"
+version = "2026.12.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "mypy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/80/cc/c5b247cdfe3c2a140fd15eb94cbba7b91115ec4bf9cac66354cd724ab145/no_tuple_returns-2026.12.6.tar.gz", hash = "sha256:53d0edfd56138ea9eaafbed1174da77e2071f7c833873fada240078cccd2ea10", size = 8974, upload-time = "2026-12-06T21:52:21.978Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/35/13/fe36d740b22f647ac0296860892be1e9f24a82cdf7c9d8da7377bbbab336/no_tuple_returns-2026.12.6-py3-none-any.whl", hash = "sha256:37ba0514313949d4e77757e925cb88fafa8f5f5a2865c4c5f66afb431b49e9b4", size = 10717, upload-time = "2026-12-06T21:52:20.882Z" },
 ]
 
 [[package]]
