@@ -345,9 +345,8 @@ def _validate_template(
     return value
 
 
-# The markup language definitions contain tuple fields.
 @beartype
-def _get_markup_language(  # noqa: NTR001
+def _get_markup_language(
     *,
     file_path: Path,
     suffix_map: Mapping[str, MarkupLanguage],
