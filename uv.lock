@@ -563,6 +563,9 @@ dev = [
     { name = "yamlfix" },
     { name = "zizmor" },
 ]
+format-dedent = [
+    { name = "format-dedent" },
+]
 release = [
     { name = "check-wheel-contents" },
     { name = "homebrew-pypi-poet" },
@@ -634,6 +637,7 @@ dev = [
     { name = "yamlfix", specifier = "==1.19.1" },
     { name = "zizmor", specifier = "==1.33.1" },
 ]
+format-dedent = [{ name = "format-dedent", git = "https://github.com/adamtheturtle/format-dedent.git?rev=3cb0f30cf028725f32b8dcd11151e69f997f108e" }]
 release = [
     { name = "check-wheel-contents", specifier = "==0.6.3" },
     { name = "homebrew-pypi-poet", specifier = "==0.10" },
@@ -741,6 +745,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/e6/c9/1446e6bb95ef90562a29b2edf72614b37be740955268e596a07ada219231/dulwich-1.2.22-cp315-cp315t-win_arm64.whl", hash = "sha256:3f7216fb16871dd877c4765166be5b1521c68fd97390e8065c72cb35e89b1e17", size = 1140608, upload-time = "2026-11-25T00:04:56.651Z" },
     { url = "https://files.pythonhosted.org/packages/5a/57/e264e7f210c0e08c8090961d07f485f5023a750cfbd41bcf608dffa49ba0/dulwich-1.2.22-py3-none-any.whl", hash = "sha256:3e5b37a2af11e92a8ae17d32ea232175b26bcfd99569dadc17342ef100d2a99a", size = 763583, upload-time = "2026-11-25T00:04:58.172Z" },
 ]
+
+[[package]]
+name = "format-dedent"
+version = "0.2.0"
+source = { git = "https://github.com/adamtheturtle/format-dedent.git?rev=3cb0f30cf028725f32b8dcd11151e69f997f108e#3cb0f30cf028725f32b8dcd11151e69f997f108e" }
 
 [[package]]
 name = "furo"
