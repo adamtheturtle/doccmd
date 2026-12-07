@@ -1087,6 +1087,28 @@ def _get_sybil(
 ) -> _SybilWithTempFileMaker:
     """Get a Sybil for running commands on the given file.
 
+    Args:
+        encoding: Encoding of the documentation and temporary files.
+        args: Command and arguments used to evaluate each example.
+        code_block_languages: Code block languages to evaluate.
+        pycon_languages: Languages treated as Python console examples.
+        detect_pycon_languages: Languages in which to detect console prompts.
+        temporary_file_extension: Suffix for each temporary source file.
+        temporary_file_name_prefix: Prefix for each temporary source file.
+        temporary_file_name_template: Template for temporary source names.
+        pad_temporary_file: Preserve source line numbers in temporary files.
+        write_to_file: Write command output back to the source document.
+        pad_groups: Preserve line positions when joining grouped blocks.
+        skip_directives: Directives that mark examples to skip.
+        group_markers: Markers that identify grouped blocks.
+        group_file: Evaluate matching blocks as one example per file.
+        group_mdx_by_attribute: MDX attribute that identifies groups.
+        use_pty: Run the evaluator command in a pseudo-terminal.
+        markup_language: Parser family for the documentation source.
+        log_command_evaluators: Evaluators used to log commands.
+        newline: Newline sequence to use, if specified.
+        parse_sphinx_jinja2: Parse Sphinx Jinja2 directives.
+
     Returns:
         The Sybil and the temporary-file-path maker it uses. The maker
         is returned so that the directories it creates can be cleaned
