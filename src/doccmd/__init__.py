@@ -216,6 +216,8 @@ class _LogCommandEvaluator:
         """
         self._args = args
 
+    # Vulture misclassifies methods with positional-only self.
+    # https://github.com/jendrikseipp/vulture/pull/444
     def __call__(self, example: Example, /) -> None:  # noqa: V103
         """Log the command before running it."""
         command_str = shlex.join(
@@ -1049,6 +1051,8 @@ class _DetectingPyconEvaluator:
         self._pycon_evaluator = pycon_evaluator
         self._regular_evaluator = regular_evaluator
 
+    # Vulture misclassifies methods with positional-only self.
+    # https://github.com/jendrikseipp/vulture/pull/444
     def __call__(self, example: Example, /) -> str | None:  # noqa: V103
         """Run the appropriate evaluator based on content detection."""
         source = NOOP_SOURCE_PREPARER(example=example)
