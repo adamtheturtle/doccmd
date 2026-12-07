@@ -20,6 +20,7 @@ project = _pyproject_config.name
 author = _pyproject_config.author
 
 extensions = [
+    "sphinx.ext.coverage",
     "myst_parser",
     "sphinx_copybutton",
     "sphinxcontrib.spelling",
@@ -136,3 +137,5 @@ rst_prolog = f"""
 .. |github-repository| replace:: doccmd
 .. |docker-image| replace:: ghcr.io/adamtheturtle/doccmd
 """
+
+coverage_modules = ["doccmd"]
