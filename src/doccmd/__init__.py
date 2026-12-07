@@ -1826,12 +1826,10 @@ def main(
     """
     args = shlex.split(s=command)
     use_pty = use_pty_option.use_pty()
-    detection = click.get_current_context().obj
-    cpu_count = (
-        detection.cpu_count
-        if isinstance(detection, WorkerDetection)
-        else os.cpu_count
+    detection = click.get_current_context().find_object(
+        object_type=WorkerDetection
     )
+    cpu_count = detection.cpu_count if detection is not None else os.cpu_count
     example_workers = _resolve_workers(
         requested_workers=example_workers, cpu_count=cpu_count
     )
