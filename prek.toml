@@ -668,14 +668,4 @@ hooks = [
     stages = ["pre-commit"],
     files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml"] },
   },
-  {
-    id = "sphinx-coverage",
-    name = "Report Sphinx Python API coverage",
-    entry = "uv run --group=dev sphinx-build -M coverage docs/source docs/build -d docs/build/.doctrees-coverage",
-    language = "python",
-    pass_filenames = false,
-    additional_dependencies = ["uv==0.11.7"],
-    stages = ["manual"],
-    groups = ["lint-manual"],
-  },
 ]

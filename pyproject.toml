@@ -386,7 +386,6 @@ ignore_names = [
     "copybutton_exclude",
     # Ignore Protocol method arguments
     # see https://github.com/jendrikseipp/vulture/issues/309
-    "coverage_modules",
     "directive",
     "extensions",
     # pytest fixtures - we name fixtures like this for this purpose
