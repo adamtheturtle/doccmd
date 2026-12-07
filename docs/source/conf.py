@@ -137,5 +137,3 @@ rst_prolog = f"""
 .. |github-repository| replace:: doccmd
 .. |docker-image| replace:: ghcr.io/adamtheturtle/doccmd
 """
-
-coverage_modules = ["doccmd"]
