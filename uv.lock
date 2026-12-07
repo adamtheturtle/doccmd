@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -487,8 +487,8 @@ name = "doc8-inline-markup"
 version = "2026.11.18.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "doc8" },
-    { name = "docutils" },
+    { name = "doc8", marker = "python_full_version >= '3.12'" },
+    { name = "docutils", marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0f/6b/da198df8d07a7d1bd49809d8d51ca6199aab6b6b2a26a15cd6712aecb3ac/doc8_inline_markup-2026.11.18.3.tar.gz", hash = "sha256:3999b3a2ba032a5540e340ed189dfac3c84ccd7aa18971ff0d4c13faced00b64", size = 9416, upload-time = "2026-11-18T11:48:11.863Z" }
 wheels = [
@@ -600,7 +600,7 @@ dev = [
     { name = "mypy-strict-kwargs", specifier = "==2026.10.19" },
     { name = "myst-parser", specifier = "==5.2.0" },
     { name = "no-defaults", specifier = "==2026.9.1" },
-    { name = "no-tuple-returns", specifier = "==2026.12.6" },
+    { name = "no-tuple-returns", specifier = "==2026.12.7" },
     { name = "prek", specifier = "==0.5.12" },
     { name = "pydocstringformatter", specifier = "==1.0.0" },
     { name = "pydocstyle", specifier = "==6.3" },
@@ -1357,14 +1357,14 @@ wheels = [
 
 [[package]]
 name = "no-tuple-returns"
-version = "2026.12.6"
+version = "2026.12.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mypy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/80/cc/c5b247cdfe3c2a140fd15eb94cbba7b91115ec4bf9cac66354cd724ab145/no_tuple_returns-2026.12.6.tar.gz", hash = "sha256:53d0edfd56138ea9eaafbed1174da77e2071f7c833873fada240078cccd2ea10", size = 8974, upload-time = "2026-12-06T21:52:21.978Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/9b/3f3bf03df3819bccd8b86d6f6da21f1edb6e75e18d74c59adaad03b3051c/no_tuple_returns-2026.12.7.tar.gz", hash = "sha256:b4214e84170d9a91ef24028ae7ebd3ffad0de0d24dde35bcc7aa9c7c3d26ccf6", size = 9587, upload-time = "2026-12-07T02:16:18.84Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/35/13/fe36d740b22f647ac0296860892be1e9f24a82cdf7c9d8da7377bbbab336/no_tuple_returns-2026.12.6-py3-none-any.whl", hash = "sha256:37ba0514313949d4e77757e925cb88fafa8f5f5a2865c4c5f66afb431b49e9b4", size = 10717, upload-time = "2026-12-06T21:52:20.882Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/13/97205c05ee2185a8e8788e5c26a3272f41ee5191998f895ea8d3c048ed03/no_tuple_returns-2026.12.7-py3-none-any.whl", hash = "sha256:0dcc01affbf1d6237cae0274ee87bce7fc032f926157d8298b28a15dd3928ff5", size = 11324, upload-time = "2026-12-07T02:16:17.683Z" },
 ]
 
 [[package]]
@@ -2180,23 +2180,23 @@ resolution-markers = [
     "python_full_version < '3.11.5'",
 ]
 dependencies = [
-    { name = "alabaster" },
-    { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils" },
-    { name = "imagesize" },
-    { name = "jinja2" },
-    { name = "packaging" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "roman-numerals" },
-    { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp" },
-    { name = "sphinxcontrib-devhelp" },
-    { name = "sphinxcontrib-htmlhelp" },
-    { name = "sphinxcontrib-jsmath" },
-    { name = "sphinxcontrib-qthelp" },
-    { name = "sphinxcontrib-serializinghtml" },
+    { name = "alabaster", marker = "python_full_version < '3.12'" },
+    { name = "babel", marker = "python_full_version < '3.12'" },
+    { name = "colorama", marker = "python_full_version < '3.12' and sys_platform == 'win32'" },
+    { name = "docutils", marker = "python_full_version < '3.12'" },
+    { name = "imagesize", marker = "python_full_version < '3.12'" },
+    { name = "jinja2", marker = "python_full_version < '3.12'" },
+    { name = "packaging", marker = "python_full_version < '3.12'" },
+    { name = "pygments", marker = "python_full_version < '3.12'" },
+    { name = "requests", marker = "python_full_version < '3.12'" },
+    { name = "roman-numerals", marker = "python_full_version < '3.12'" },
+    { name = "snowballstemmer", marker = "python_full_version < '3.12'" },
+    { name = "sphinxcontrib-applehelp", marker = "python_full_version < '3.12'" },
+    { name = "sphinxcontrib-devhelp", marker = "python_full_version < '3.12'" },
+    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version < '3.12'" },
+    { name = "sphinxcontrib-jsmath", marker = "python_full_version < '3.12'" },
+    { name = "sphinxcontrib-qthelp", marker = "python_full_version < '3.12'" },
+    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version < '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/50/a8c6ccc36d5eacdfd7913ddccd15a9cee03ecafc5ee2bc40e1f168d85022/sphinx-9.0.4.tar.gz", hash = "sha256:594ef59d042972abbc581d8baa577404abe4e6c3b04ef61bd7fc2acbd51f3fa3", size = 8710502, upload-time = "2025-12-04T07:45:27.343Z" }
 wheels = [
@@ -2212,23 +2212,23 @@ resolution-markers = [
     "python_full_version >= '3.12' and python_full_version < '3.15'",
 ]
 dependencies = [
-    { name = "alabaster" },
-    { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils" },
-    { name = "imagesize" },
-    { name = "jinja2" },
-    { name = "packaging" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "roman-numerals" },
-    { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp" },
-    { name = "sphinxcontrib-devhelp" },
-    { name = "sphinxcontrib-htmlhelp" },
-    { name = "sphinxcontrib-jsmath" },
-    { name = "sphinxcontrib-qthelp" },
-    { name = "sphinxcontrib-serializinghtml" },
+    { name = "alabaster", marker = "python_full_version >= '3.12'" },
+    { name = "babel", marker = "python_full_version >= '3.12'" },
+    { name = "colorama", marker = "python_full_version >= '3.12' and sys_platform == 'win32'" },
+    { name = "docutils", marker = "python_full_version >= '3.12'" },
+    { name = "imagesize", marker = "python_full_version >= '3.12'" },
+    { name = "jinja2", marker = "python_full_version >= '3.12'" },
+    { name = "packaging", marker = "python_full_version >= '3.12'" },
+    { name = "pygments", marker = "python_full_version >= '3.12'" },
+    { name = "requests", marker = "python_full_version >= '3.12'" },
+    { name = "roman-numerals", marker = "python_full_version >= '3.12'" },
+    { name = "snowballstemmer", marker = "python_full_version >= '3.12'" },
+    { name = "sphinxcontrib-applehelp", marker = "python_full_version >= '3.12'" },
+    { name = "sphinxcontrib-devhelp", marker = "python_full_version >= '3.12'" },
+    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version >= '3.12'" },
+    { name = "sphinxcontrib-jsmath", marker = "python_full_version >= '3.12'" },
+    { name = "sphinxcontrib-qthelp", marker = "python_full_version >= '3.12'" },
+    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version >= '3.12'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz", hash = "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc", size = 8725638, upload-time = "2026-10-20T00:41:13.96Z" }
 wheels = [
