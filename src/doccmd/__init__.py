@@ -216,7 +216,7 @@ class _LogCommandEvaluator:
         """
         self._args = args
 
-    def __call__(self, example: Example, /) -> None:
+    def __call__(self, example: Example, /) -> None:  # noqa: V103
         """Log the command before running it."""
         command_str = shlex.join(
             split_command=[str(object=item) for item in self._args],
@@ -1050,7 +1050,7 @@ class _DetectingPyconEvaluator:
         self._pycon_evaluator = pycon_evaluator
         self._regular_evaluator = regular_evaluator
 
-    def __call__(self, example: Example, /) -> str | None:
+    def __call__(self, example: Example, /) -> str | None:  # noqa: V103
         """Run the appropriate evaluator based on content detection."""
         source = NOOP_SOURCE_PREPARER(example=example)
         if _is_pycon_source(source=source):
