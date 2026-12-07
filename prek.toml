@@ -386,6 +386,18 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     require_serial = true
   },
   {
+    id = "strict-kwargs-definitions",
+    priority = 240,
+    name = "strict-kwargs definitions",
+    entry = "uv run --group=dev strict-kwargs check --require-explicit-parameter-kinds",
+    language = "python",
+    files = { glob = "src/**" },
+    types_or = ["python"],
+    additional_dependencies = ["uv==0.11.7"],
+    stages = ["pre-commit"],
+    require_serial = true
+  },
+  {
     id = "no-defaults",
     priority = 510,
     name = "no-defaults",
