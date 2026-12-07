@@ -9,14 +9,11 @@ on:
 permissions: {}
 
 jobs:
-  pages:
+  build:
+    name: pages
     runs-on: ubuntu-latest
-    environment:
-      name: ${{ github.ref_name == 'main' && 'github-pages' || 'development' }}
-      url: ${{ steps.deployment.outputs.page_url }}
     permissions:
-      pages: write
-      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
         # We need our tags in order to calculate the version
@@ -26,12 +23,33 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - id: deployment
+      - id: sphinx
         uses: sphinx-notes/pages@v3
         with:
           documentation_path: docs/source
           pyproject_group: dev
           python_version: '3.13'
           sphinx_build_options: -W
-          publish: ${{ github.ref_name == 'main' }}
+          publish: false
           checkout: false
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.sphinx.outputs.artifact }}
+
+  deploy:
+    # Keep deployment retryable with the artifact from the successful build.
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5
