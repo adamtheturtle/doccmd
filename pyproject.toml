@@ -74,6 +74,7 @@ dev = [
     "no-defaults==2026.9.1",
     "no-tuple-returns==2026.12.7",
     "prek==0.6.0",
+    "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0",
     "pydocstyle==6.3",
     "pygments==2.21.0",
@@ -314,6 +315,16 @@ TYPECHECK.signature-mutators = [
     "click.decorators.option",
     "click.decorators.argument",
 ]
+
+[tool.pydoclint]
+allow-init-docstring = true
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+should-declare-assert-error-if-assert-statement-exists = true
+style = "google"
 
 [tool.interrogate]
 fail-under = 100
