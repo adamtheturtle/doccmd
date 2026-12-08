@@ -508,7 +508,6 @@ ignore_names = [
 
 [tool.strict_kwargs]
 select = [ "ALL" ]
-definition_paths = [ "src" ]
 # `relative_to` and `is_relative_to` have `other` parameter that is
 # positional-only on Python 3.14+.
 # We need to support older versions, so we ignore them.

@@ -35,7 +35,7 @@ def test_help() -> None:
     karva.assert_snapshot(value=result.output)
 
 
-def test_run_command(tmp_path: Path) -> None:
+def test_run_command(*, tmp_path: Path) -> None:
     """
     It is possible to run a command against a code block in a
     document.
@@ -80,7 +80,7 @@ def test_run_command(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_double_language(tmp_path: Path) -> None:
+def test_double_language(*, tmp_path: Path) -> None:
     """Giving the same language twice does not run the command twice."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -144,7 +144,7 @@ def test_file_does_not_exist() -> None:
     assert "Path 'non_existent_file.rst' does not exist" in result.stderr
 
 
-def test_not_utf_8_file_given(tmp_path: Path) -> None:
+def test_not_utf_8_file_given(*, tmp_path: Path) -> None:
     """No error is given if a file is passed in which is not UTF-8."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -215,7 +215,7 @@ def test_unknown_encoding(
     assert result.stderr == expected_stderr
 
 
-def test_utf_16_file_given(tmp_path: Path) -> None:
+def test_utf_16_file_given(*, tmp_path: Path) -> None:
     """A UTF-16 document is processed and its newline is preserved.
 
     Newlines are detected on the decoded text rather than the raw
@@ -251,7 +251,7 @@ def test_utf_16_file_given(tmp_path: Path) -> None:
     assert result.stdout_bytes.decode(encoding="utf-16") == "block_1\r\n"
 
 
-def test_multiple_code_blocks(tmp_path: Path) -> None:
+def test_multiple_code_blocks(*, tmp_path: Path) -> None:
     """
     It is possible to run a command against multiple code blocks in a
     document.
@@ -308,7 +308,7 @@ def test_multiple_code_blocks(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_language_filters(tmp_path: Path) -> None:
+def test_language_filters(*, tmp_path: Path) -> None:
     """Languages not specified are not run."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -353,7 +353,7 @@ def test_language_filters(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_run_command_no_pad_file(tmp_path: Path) -> None:
+def test_run_command_no_pad_file(*, tmp_path: Path) -> None:
     """It is possible to not pad the file."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -392,7 +392,7 @@ def test_run_command_no_pad_file(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_multiple_files(tmp_path: Path) -> None:
+def test_multiple_files(*, tmp_path: Path) -> None:
     """It is possible to run a command against multiple files."""
     runner = CliRunner()
     rst_file1 = tmp_path / "example1.rst"
@@ -443,7 +443,7 @@ def test_multiple_files(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_multiple_files_multiple_types(tmp_path: Path) -> None:
+def test_multiple_files_multiple_types(*, tmp_path: Path) -> None:
     """
     It is possible to run a command against multiple files of multiple
     types
@@ -591,7 +591,7 @@ def test_modify_file(
     assert rst_file.read_text(encoding="utf-8") == expected_content
 
 
-def test_modify_file_pycon_code_block(tmp_path: Path) -> None:
+def test_modify_file_pycon_code_block(*, tmp_path: Path) -> None:
     """Pycon code blocks can be formatted and written back."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -648,7 +648,7 @@ def test_modify_file_pycon_code_block(tmp_path: Path) -> None:
     assert rst_file.read_text(encoding="utf-8") == expected_content
 
 
-def test_custom_pycon_language(tmp_path: Path) -> None:
+def test_custom_pycon_language(*, tmp_path: Path) -> None:
     """The --pycon-language option allows using pycon stripping for non-
     default language names.
     """
@@ -709,7 +709,7 @@ def test_custom_pycon_language(tmp_path: Path) -> None:
     assert rst_file.read_text(encoding="utf-8") == expected_content
 
 
-def test_detect_pycon_language_pycon_block(tmp_path: Path) -> None:
+def test_detect_pycon_language_pycon_block(*, tmp_path: Path) -> None:
     """With --detect-pycon-language, a python block that looks like pycon
     gets pycon stripping applied.
     """
@@ -770,7 +770,7 @@ def test_detect_pycon_language_pycon_block(tmp_path: Path) -> None:
     assert rst_file.read_text(encoding="utf-8") == expected_content
 
 
-def test_detect_pycon_language_non_pycon_block(tmp_path: Path) -> None:
+def test_detect_pycon_language_non_pycon_block(*, tmp_path: Path) -> None:
     """With --detect-pycon-language, a python block without pycon prompts
     is processed as a regular code block (no stripping).
     """
@@ -827,7 +827,7 @@ def test_detect_pycon_language_non_pycon_block(tmp_path: Path) -> None:
     assert rst_file.read_text(encoding="utf-8") == expected_content
 
 
-def test_detect_pycon_language_default_python(tmp_path: Path) -> None:
+def test_detect_pycon_language_default_python(*, tmp_path: Path) -> None:
     """The default --detect-pycon-language=python detects pycon in python
     blocks without needing an explicit flag.
     """
@@ -857,7 +857,7 @@ def test_detect_pycon_language_default_python(tmp_path: Path) -> None:
     assert result.exit_code == 0, (result.stdout, result.stderr)
 
 
-def test_detect_pycon_language_disabled(tmp_path: Path) -> None:
+def test_detect_pycon_language_disabled(*, tmp_path: Path) -> None:
     """With --detect-pycon-language=., detection is disabled and pycon
     blocks are passed to the command as-is.
     """
@@ -909,7 +909,7 @@ def test_detect_pycon_language_disabled(tmp_path: Path) -> None:
     assert result.exit_code != 0, (result.stdout, result.stderr)
 
 
-def test_exit_code(tmp_path: Path) -> None:
+def test_exit_code(*, tmp_path: Path) -> None:
     """The exit code of the first failure is propagated."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -988,7 +988,7 @@ def test_file_extension(
     assert output_path.suffix == expected_extension
 
 
-def test_given_temporary_file_extension(tmp_path: Path) -> None:
+def test_given_temporary_file_extension(*, tmp_path: Path) -> None:
     """
     It is possible to specify the file extension for created temporary
     files.
@@ -1026,6 +1026,7 @@ def test_given_temporary_file_extension(tmp_path: Path) -> None:
 
 
 def test_given_temporary_file_extension_no_leading_period(
+    *,
     tmp_path: Path,
 ) -> None:
     """
@@ -1072,7 +1073,7 @@ def test_given_temporary_file_extension_no_leading_period(
     assert result.stderr == expected_stderr
 
 
-def test_given_prefix(tmp_path: Path) -> None:
+def test_given_prefix(*, tmp_path: Path) -> None:
     """It is possible to specify a prefix for the temporary file."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -1198,7 +1199,7 @@ def test_custom_template(
     )
 
 
-def test_invalid_template_placeholder(tmp_path: Path) -> None:
+def test_invalid_template_placeholder(*, tmp_path: Path) -> None:
     """An error is raised for invalid placeholders in the template."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -1236,7 +1237,7 @@ def test_invalid_template_placeholder(tmp_path: Path) -> None:
     assert result.output == expected_output
 
 
-def test_empty_exclude_pattern(tmp_path: Path) -> None:
+def test_empty_exclude_pattern(*, tmp_path: Path) -> None:
     """An error is raised for an empty ``--exclude`` pattern."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -1479,7 +1480,7 @@ def test_template_escaping_directory_rejected(
     assert result.output == expected_output
 
 
-def test_template_within_directory_accepted(tmp_path: Path) -> None:
+def test_template_within_directory_accepted(*, tmp_path: Path) -> None:
     """A normal template that stays within the temporary directory is
     accepted and works.
     """
@@ -1512,7 +1513,7 @@ def test_template_within_directory_accepted(tmp_path: Path) -> None:
     assert result.exit_code == 0, (result.stdout, result.stderr)
 
 
-def test_template_escape_does_not_delete_sibling(tmp_path: Path) -> None:
+def test_template_escape_does_not_delete_sibling(*, tmp_path: Path) -> None:
     """A template that escapes the isolation directory is rejected and
     leaves unrelated sibling files untouched.
     """
@@ -1550,7 +1551,7 @@ def test_template_escape_does_not_delete_sibling(tmp_path: Path) -> None:
     assert victim_file.read_text(encoding="utf-8") == sentinel
 
 
-def test_temporary_file_includes_source_name(tmp_path: Path) -> None:
+def test_temporary_file_includes_source_name(*, tmp_path: Path) -> None:
     """The temporary file name includes the sanitized source file name."""
     runner = CliRunner()
     # Use a filename with characters that get sanitized (dots and dashes)
@@ -1586,7 +1587,7 @@ def test_temporary_file_includes_source_name(tmp_path: Path) -> None:
     assert "_l1__" in output_path.name
 
 
-def test_temporary_file_name_is_valid_module_name(tmp_path: Path) -> None:
+def test_temporary_file_name_is_valid_module_name(*, tmp_path: Path) -> None:
     """
     The temporary file name is a valid Python module name even when the
     source file name is not (for example a leading digit and a space).
@@ -1623,7 +1624,7 @@ def test_temporary_file_name_is_valid_module_name(tmp_path: Path) -> None:
     assert not stem[0].isdigit(), stem
 
 
-def test_file_extension_unknown_language(tmp_path: Path) -> None:
+def test_file_extension_unknown_language(*, tmp_path: Path) -> None:
     """
     The file extension of the temporary file is `.txt` for any unknown
     language.
@@ -1658,7 +1659,7 @@ def test_file_extension_unknown_language(tmp_path: Path) -> None:
     assert output_path.suffix == ".txt"
 
 
-def test_file_given_multiple_times(tmp_path: Path) -> None:
+def test_file_given_multiple_times(*, tmp_path: Path) -> None:
     """Files given multiple times are de-duplicated."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -1960,7 +1961,7 @@ def test_parallel_execution_error(
     assert f"Error running command '{non_existent_command}'" in result.stderr
 
 
-def test_document_with_no_examples(tmp_path: Path) -> None:
+def test_document_with_no_examples(*, tmp_path: Path) -> None:
     """Documents with no matching code blocks are handled correctly."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2098,7 +2099,7 @@ def test_single_example_with_parallel_workers(
     assert expected_stderr in result.stderr
 
 
-def test_verbose_running(tmp_path: Path) -> None:
+def test_verbose_running(*, tmp_path: Path) -> None:
     """``--verbose`` shows what is running."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2155,7 +2156,7 @@ def test_verbose_running(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_verbose_running_with_stderr(tmp_path: Path) -> None:
+def test_verbose_running_with_stderr(*, tmp_path: Path) -> None:
     """``--verbose`` shows what is running before any stderr output."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2233,7 +2234,7 @@ def test_main_entry_point() -> None:
     assert "Usage:" in result.stderr
 
 
-def test_command_not_found(tmp_path: Path) -> None:
+def test_command_not_found(*, tmp_path: Path) -> None:
     """An error is shown when the command is not found."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2269,7 +2270,7 @@ def test_command_not_found(tmp_path: Path) -> None:
     assert result.stderr.startswith(expected_stderr)
 
 
-def test_not_executable(tmp_path: Path) -> None:
+def test_not_executable(*, tmp_path: Path) -> None:
     """An error is shown when the command is a non-executable file."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2307,7 +2308,7 @@ def test_not_executable(tmp_path: Path) -> None:
     assert result.stderr.startswith(expected_stderr)
 
 
-def test_multiple_languages(tmp_path: Path) -> None:
+def test_multiple_languages(*, tmp_path: Path) -> None:
     """
     It is possible to run a command against multiple code blocks in a
     document
@@ -2359,7 +2360,7 @@ def test_multiple_languages(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_default_skip_rst(tmp_path: Path) -> None:
+def test_default_skip_rst(*, tmp_path: Path) -> None:
     """
     By default, the next code block after a 'skip doccmd: next' comment
     in a
@@ -2521,7 +2522,7 @@ def test_skip_bad_arguments(
     assert result.stderr == expected_stderr
 
 
-def test_custom_skip_markers_rst(tmp_path: Path) -> None:
+def test_custom_skip_markers_rst(*, tmp_path: Path) -> None:
     """
     The next code block after a custom skip marker comment in a rST
     document is
@@ -2576,7 +2577,7 @@ def test_custom_skip_markers_rst(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_default_skip_myst(tmp_path: Path) -> None:
+def test_default_skip_myst(*, tmp_path: Path) -> None:
     """
     By default, the next code block after a 'skip doccmd: next' comment
     in a
@@ -2636,7 +2637,7 @@ def test_default_skip_myst(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_custom_skip_markers_myst(tmp_path: Path) -> None:
+def test_custom_skip_markers_myst(*, tmp_path: Path) -> None:
     """
     The next code block after a custom skip marker comment in a MyST
     document
@@ -2699,7 +2700,7 @@ def test_custom_skip_markers_myst(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_multiple_skip_markers(tmp_path: Path) -> None:
+def test_multiple_skip_markers(*, tmp_path: Path) -> None:
     """
     All given skip markers, including the default one, are
     respected.
@@ -2763,7 +2764,7 @@ def test_multiple_skip_markers(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_skip_start_end(tmp_path: Path) -> None:
+def test_skip_start_end(*, tmp_path: Path) -> None:
     """Skip start and end markers are respected."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2823,7 +2824,7 @@ def test_skip_start_end(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_duplicate_skip_marker(tmp_path: Path) -> None:
+def test_duplicate_skip_marker(*, tmp_path: Path) -> None:
     """Duplicate skip markers are respected."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2877,7 +2878,7 @@ def test_duplicate_skip_marker(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_default_skip_marker_given(tmp_path: Path) -> None:
+def test_default_skip_marker_given(*, tmp_path: Path) -> None:
     """No error is shown when the default skip marker is given."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -2929,7 +2930,7 @@ def test_default_skip_marker_given(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_skip_multiple(tmp_path: Path) -> None:
+def test_skip_multiple(*, tmp_path: Path) -> None:
     """
     It is possible to mark a code block as to be skipped by multiple
     markers.
@@ -3006,7 +3007,7 @@ def test_skip_multiple(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_skip_with_parallel_workers(tmp_path: Path) -> None:
+def test_skip_with_parallel_workers(*, tmp_path: Path) -> None:
     """Skip directives are honored under concurrent example evaluation.
 
     Exercises sybil-extras' ``ThreadSafeSkipParser``: a single document
@@ -3024,7 +3025,7 @@ def test_skip_with_parallel_workers(tmp_path: Path) -> None:
     block_lines: list[str] = []
     expected_run: set[str] = set()
 
-    def _block(name: str) -> str:
+    def _block(*, name: str) -> str:
         """Return an rST code block that creates a marker."""
         marker = markers / name
         return textwrap.dedent(
@@ -3080,7 +3081,7 @@ def test_skip_with_parallel_workers(tmp_path: Path) -> None:
             marker.unlink()
 
 
-def test_bad_skips(tmp_path: Path) -> None:
+def test_bad_skips(*, tmp_path: Path) -> None:
     """Bad skip orders are flagged."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -3122,7 +3123,7 @@ def test_bad_skips(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_empty_file(tmp_path: Path) -> None:
+def test_empty_file(*, tmp_path: Path) -> None:
     """No error is shown when an empty file is given."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -3198,7 +3199,7 @@ def test_detect_line_endings(
     assert (b"\n" in result.stdout_bytes) == expect_lf
 
 
-def test_one_supported_markup_in_another_extension(tmp_path: Path) -> None:
+def test_one_supported_markup_in_another_extension(*, tmp_path: Path) -> None:
     """
     Code blocks in a supported markup language in a file with an
     extension
@@ -3279,7 +3280,7 @@ def test_unknown_file_suffix(*, extension: str, tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_custom_rst_file_suffixes(tmp_path: Path) -> None:
+def test_custom_rst_file_suffixes(*, tmp_path: Path) -> None:
     """ReStructuredText files with custom suffixes are recognized."""
     runner = CliRunner()
     rst_file = tmp_path / "example.customrst"
@@ -3327,7 +3328,7 @@ def test_custom_rst_file_suffixes(tmp_path: Path) -> None:
     assert result.stdout == expected_output
 
 
-def test_multi_part_rst_extension_direct_file(tmp_path: Path) -> None:
+def test_multi_part_rst_extension_direct_file(*, tmp_path: Path) -> None:
     """A direct file with a multi-dot configured suffix is processed.
 
     This is a regression test for a bug where a direct file ending in a
@@ -3366,7 +3367,7 @@ def test_multi_part_rst_extension_direct_file(tmp_path: Path) -> None:
     assert "multi_part_block" in result.stdout
 
 
-def test_multi_part_rst_extension_in_directory(tmp_path: Path) -> None:
+def test_multi_part_rst_extension_in_directory(*, tmp_path: Path) -> None:
     """A multi-dot configured suffix is discovered in a directory.
 
     This is a regression test for a bug where directory discovery found a
@@ -3407,7 +3408,7 @@ def test_multi_part_rst_extension_in_directory(tmp_path: Path) -> None:
     assert "multi_part_block" in result.stdout
 
 
-def test_markdown_code_block_line_number(tmp_path: Path) -> None:
+def test_markdown_code_block_line_number(*, tmp_path: Path) -> None:
     """Line numbers in error messages for Markdown code blocks are correct.
 
     When a command reports an error with a line number from a padded
@@ -3463,7 +3464,7 @@ def test_markdown_code_block_line_number(tmp_path: Path) -> None:
     assert "line 4" in result.stderr
 
 
-def test_norg(tmp_path: Path) -> None:
+def test_norg(*, tmp_path: Path) -> None:
     """It is possible to run a command against a Norg file."""
     runner = CliRunner()
     source_file = tmp_path / "example.norg"
@@ -3511,7 +3512,7 @@ def test_norg(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_norg_in_directory(tmp_path: Path) -> None:
+def test_norg_in_directory(*, tmp_path: Path) -> None:
     """Norg files in a directory are discovered and processed."""
     runner = CliRunner()
     norg_file = tmp_path / "example.norg"
@@ -3542,7 +3543,7 @@ def test_norg_in_directory(tmp_path: Path) -> None:
     assert "norg_block" in result.stdout
 
 
-def test_custom_norg_extension(tmp_path: Path) -> None:
+def test_custom_norg_extension(*, tmp_path: Path) -> None:
     """It is possible to use a custom extension for Norg files."""
     runner = CliRunner()
     source_file = tmp_path / "example.custom_norg"
@@ -4236,7 +4237,7 @@ def test_group_start_without_end(
     assert result.stderr == expected_error + "\n"
 
 
-def test_group_nested_start_without_end(tmp_path: Path) -> None:
+def test_group_nested_start_without_end(*, tmp_path: Path) -> None:
     """Error if nested group start directives are not properly closed."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -4441,7 +4442,7 @@ def test_group_file_with_sphinx_jinja2_no_language(
     assert result.stdout == expected_output
 
 
-def test_custom_myst_file_suffixes(tmp_path: Path) -> None:
+def test_custom_myst_file_suffixes(*, tmp_path: Path) -> None:
     """MyST files with custom suffixes are recognized."""
     runner = CliRunner()
     myst_file = tmp_path / "example.custommyst"
@@ -4604,7 +4605,7 @@ def test_source_given_extension_no_leading_period(
     assert result.stderr == expected_stderr
 
 
-def test_overlapping_extensions(tmp_path: Path) -> None:
+def test_overlapping_extensions(*, tmp_path: Path) -> None:
     """
     An error is shown if there are overlapping extensions between --rst-
     extension and --myst-extension.
@@ -4653,7 +4654,7 @@ def test_overlapping_extensions(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_overlapping_markdown_mdx_extensions(tmp_path: Path) -> None:
+def test_overlapping_markdown_mdx_extensions(*, tmp_path: Path) -> None:
     """
     An error is shown if there are overlapping extensions for Markdown
     and MDX.
@@ -4698,7 +4699,7 @@ def test_overlapping_markdown_mdx_extensions(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_overlapping_markdown_djot_extensions(tmp_path: Path) -> None:
+def test_overlapping_markdown_djot_extensions(*, tmp_path: Path) -> None:
     """
     An error is shown if there are overlapping extensions for Markdown
     and
@@ -4744,7 +4745,7 @@ def test_overlapping_markdown_djot_extensions(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_overlapping_extensions_dot(tmp_path: Path) -> None:
+def test_overlapping_extensions_dot(*, tmp_path: Path) -> None:
     """No error is shown if multiple extension types are '.'."""
     runner = CliRunner()
     source_file = tmp_path / "example.custom"
@@ -4786,7 +4787,7 @@ def test_overlapping_extensions_dot(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_markdown(tmp_path: Path) -> None:
+def test_markdown(*, tmp_path: Path) -> None:
     """It is possible to run a command against a Markdown file."""
     runner = CliRunner()
     source_file = tmp_path / "example.md"
@@ -4881,7 +4882,7 @@ def test_markdown(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_djot(tmp_path: Path) -> None:
+def test_djot(*, tmp_path: Path) -> None:
     """It is possible to run a command against a Djot file."""
     runner = CliRunner()
     source_file = tmp_path / "example.djot"
@@ -4929,7 +4930,7 @@ def test_djot(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_djot_implicit_code_block_closure(tmp_path: Path) -> None:
+def test_djot_implicit_code_block_closure(*, tmp_path: Path) -> None:
     """Djot code blocks are correctly parsed when implicitly closed."""
     runner = CliRunner()
     source_file = tmp_path / "example.djot"
@@ -4971,7 +4972,7 @@ def test_djot_implicit_code_block_closure(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_mdx(tmp_path: Path) -> None:
+def test_mdx(*, tmp_path: Path) -> None:
     """It is possible to run a command against an MDX file."""
     runner = CliRunner()
     source_file = tmp_path / "example.mdx"
@@ -5013,7 +5014,7 @@ def test_mdx(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_mdx_parametrized_code_blocks(tmp_path: Path) -> None:
+def test_mdx_parametrized_code_blocks(*, tmp_path: Path) -> None:
     """
     MDX code blocks with parameters (like title) are correctly
     parsed.
@@ -5056,7 +5057,7 @@ def test_mdx_parametrized_code_blocks(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_directory(tmp_path: Path) -> None:
+def test_directory(*, tmp_path: Path) -> None:
     """All source files in a given directory are worked on."""
     runner = CliRunner()
     rst_file = tmp_path / "example.rst"
@@ -5122,7 +5123,7 @@ def test_directory(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_de_duplication_source_files_and_dirs(tmp_path: Path) -> None:
+def test_de_duplication_source_files_and_dirs(*, tmp_path: Path) -> None:
     """
     If a file is given which is within a directory that is also given,
     the file
@@ -5181,7 +5182,7 @@ def test_de_duplication_source_files_and_dirs(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_max_depth(tmp_path: Path) -> None:
+def test_max_depth(*, tmp_path: Path) -> None:
     """
     The --max-depth option limits the depth of directories to search for
     files.
@@ -5309,7 +5310,7 @@ def test_max_depth(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_exclude_files_from_recursed_directories(tmp_path: Path) -> None:
+def test_exclude_files_from_recursed_directories(*, tmp_path: Path) -> None:
     """
     Files with names matching the exclude pattern are not processed when
     recursing directories.
@@ -5378,7 +5379,7 @@ def test_exclude_files_from_recursed_directories(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_multiple_exclude_patterns(tmp_path: Path) -> None:
+def test_multiple_exclude_patterns(*, tmp_path: Path) -> None:
     """
     Files matching any of the exclude patterns are not processed when
     recursing
@@ -5912,7 +5913,7 @@ def test_empty_language_given(*, tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_continue_on_error_multiple_files(tmp_path: Path) -> None:
+def test_continue_on_error_multiple_files(*, tmp_path: Path) -> None:
     """With --continue-on-error, execution continues across files when
     errors
     occur.
@@ -5978,7 +5979,7 @@ def test_continue_on_error_multiple_files(tmp_path: Path) -> None:
     )
 
 
-def test_continue_on_error_encoding_error(tmp_path: Path) -> None:
+def test_continue_on_error_encoding_error(*, tmp_path: Path) -> None:
     """
     With --continue-on-error and --fail-on-parse-error, encoding errors
     are
@@ -6022,7 +6023,7 @@ def test_continue_on_error_encoding_error(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_continue_on_error_parse_error(tmp_path: Path) -> None:
+def test_continue_on_error_parse_error(*, tmp_path: Path) -> None:
     """
     With --continue-on-error and --fail-on-parse-error, parse errors are
     collected and execution continues.
@@ -6075,7 +6076,7 @@ def test_continue_on_error_parse_error(tmp_path: Path) -> None:
     assert result.stderr == expected_stderr
 
 
-def test_continue_on_error_group_write_error(tmp_path: Path) -> None:
+def test_continue_on_error_group_write_error(*, tmp_path: Path) -> None:
     """
     With --continue-on-error and --fail-on-group-write, group write
     errors are
@@ -6139,7 +6140,7 @@ def test_continue_on_error_group_write_error(tmp_path: Path) -> None:
     assert result.exit_code == 1, (result.stdout, result.stderr)
 
 
-def test_continue_on_error_command_not_found(tmp_path: Path) -> None:
+def test_continue_on_error_command_not_found(*, tmp_path: Path) -> None:
     """With --continue-on-error, OSError (command not found) is collected
     and
     execution continues.
@@ -6188,7 +6189,7 @@ def test_continue_on_error_command_not_found(tmp_path: Path) -> None:
     assert f"Error running command '{non_existent_command}'" in result.stderr
 
 
-def test_continue_on_error_vs_default_behavior(tmp_path: Path) -> None:
+def test_continue_on_error_vs_default_behavior(*, tmp_path: Path) -> None:
     """Without --continue-on-error, execution stops at first error.
 
     With --continue-on-error, it continues.
@@ -6381,7 +6382,7 @@ def test_group_file(
     assert result.stdout == expected_output
 
 
-def test_respect_gitignore_default(tmp_path: Path) -> None:
+def test_respect_gitignore_default(*, tmp_path: Path) -> None:
     """
     By default, files matching .gitignore patterns are not processed
     when
@@ -6446,7 +6447,7 @@ def test_respect_gitignore_default(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_no_respect_gitignore(tmp_path: Path) -> None:
+def test_no_respect_gitignore(*, tmp_path: Path) -> None:
     """
     When --no-respect-gitignore is given, files matching .gitignore
     patterns
@@ -6512,7 +6513,7 @@ def test_no_respect_gitignore(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_respect_gitignore_direct_file_not_affected(tmp_path: Path) -> None:
+def test_respect_gitignore_direct_file_not_affected(*, tmp_path: Path) -> None:
     """
     Files passed directly are not affected by .gitignore filtering,
     even when --respect-gitignore is enabled.
@@ -6566,7 +6567,7 @@ def test_respect_gitignore_direct_file_not_affected(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_respect_gitignore_no_git_repo(tmp_path: Path) -> None:
+def test_respect_gitignore_no_git_repo(*, tmp_path: Path) -> None:
     """When no git repository is found, all files are processed."""
     runner = CliRunner()
 
@@ -6601,7 +6602,7 @@ def test_respect_gitignore_no_git_repo(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_respect_gitignore_nested_gitignore(tmp_path: Path) -> None:
+def test_respect_gitignore_nested_gitignore(*, tmp_path: Path) -> None:
     """Nested .gitignore files are respected."""
     runner = CliRunner()
 
@@ -6680,7 +6681,7 @@ def test_respect_gitignore_nested_gitignore(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_respect_gitignore_caching(tmp_path: Path) -> None:
+def test_respect_gitignore_caching(*, tmp_path: Path) -> None:
     """
     When the same directory is passed via different paths that resolve
     to the same location, the gitignore spec is cached and reused.
@@ -6735,7 +6736,7 @@ def test_respect_gitignore_caching(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_respect_gitignore_symlink_outside_repo(tmp_path: Path) -> None:
+def test_respect_gitignore_symlink_outside_repo(*, tmp_path: Path) -> None:
     """
     Symlinks pointing outside the git repository are processed normally,
     even when --respect-gitignore is enabled.
@@ -6793,7 +6794,7 @@ def test_respect_gitignore_symlink_outside_repo(tmp_path: Path) -> None:
     assert result.stderr == ""
 
 
-def test_invalid_pycon_code_block(tmp_path: Path) -> None:
+def test_invalid_pycon_code_block(*, tmp_path: Path) -> None:
     """An error is shown when a pycon code block has lines before the
     first ``>>>`` prompt.
     """
@@ -6826,7 +6827,7 @@ def test_invalid_pycon_code_block(tmp_path: Path) -> None:
     assert result.stderr.startswith(expected_stderr)
 
 
-def test_continue_on_error_invalid_pycon(tmp_path: Path) -> None:
+def test_continue_on_error_invalid_pycon(*, tmp_path: Path) -> None:
     """With --continue-on-error, InvalidPyconError is collected and
     execution continues.
     """
