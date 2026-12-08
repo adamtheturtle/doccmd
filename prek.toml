@@ -413,7 +413,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     name = "no-tuple-returns",
     entry = "uv run --group=dev no-tuple-returns",
     language = "python",
-    files = { glob = "src/**" },
+    files = { glob = ["src/**", "docs/**", "tests/**"] },
     types_or = ["python", "pyi"],
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"],
