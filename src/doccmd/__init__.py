@@ -650,7 +650,7 @@ def _get_temporary_file_extension(
     return given_file_extension
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class WorkerDetection:
     """CPU detection supplied by a caller invoking the CLI."""
 
