@@ -1,5 +1,5 @@
 ---
-source: test_doccmd.py:35::test_help
+source: test_doccmd.py:34::test_help
 ---
 Usage: doccmd [OPTIONS] [DOCUMENT_PATHS]...
 
@@ -258,6 +258,8 @@ Output options:
   -v, --verbose                   Enable verbose output.
 
 Other options:
+  --verify-examples FILENAME      Verify prepared examples from a JSON Lines
+                                  file. Use - for stdin.
   --version                       Show the version and exit.
   --help                          Show this message and exit.
 

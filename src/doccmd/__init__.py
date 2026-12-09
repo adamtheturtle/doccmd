@@ -66,6 +66,8 @@ from sybil_extras.parsers.mdx.attribute_grouped_source import (
 )
 from typing_extensions import override
 
+from doccmd._execution import _verify_examples_option
+
 if TYPE_CHECKING:
     from sybil.typing import Parser
 
@@ -1311,6 +1313,14 @@ def _get_sybil(
 
 @cloup.command(name="doccmd", show_constraints=True)
 # Option decorators expose an unknown parameter type to pyright.
+@click.option(
+    "--verify-examples",
+    type=click.File(mode="r", encoding="utf-8"),
+    is_eager=True,
+    expose_value=False,
+    callback=_verify_examples_option,
+    help="Verify prepared examples from a JSON Lines file. Use - for stdin.",
+)
 @cloup.option_group(
     "Required options",
     cloup.option(

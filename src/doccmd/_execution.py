@@ -9,26 +9,110 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
 
+import click
+
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
+    from typing import TextIO, TypeGuard
 
 
 @dataclass(frozen=True, kw_only=True)
-class ExampleCommand:
+class _ExampleCommand:
     """One command in an example's build or execution sequence."""
 
     args: Sequence[str]
-    reject_stderr: bool = False
+    reject_stderr: bool
 
 
-def verify_example(
+def _verify_examples_option(
+    ctx: click.Context,
+    _param: click.Parameter,
+    input_file: TextIO | None,
+    /,
+) -> None:
+    """Read and verify each prepared example supplied to the CLI."""
+    if input_file is None or ctx.resilient_parsing:
+        return
+    for number, line in enumerate(iterable=input_file, start=1):
+        try:
+            click.echo(message=_verify_record(record=json.loads(s=line)))
+        except (OSError, RuntimeError, ValueError) as error:
+            message = f"Example on line {number}: {error}"
+            raise click.ClickException(message=message) from error
+    ctx.exit()
+
+
+def _verify_record(*, record: object) -> str:
+    """Validate one JSON object and return its name after a successful run."""
+    if not isinstance(record, dict) or record.keys() - {
+        "name",
+        "files",
+        "commands",
+        "expected_stdout",
+        "expected_json_line",
+    }:
+        message = "Expected an example object with supported fields"
+        raise ValueError(message)
+    name = record.get("name")
+    files = record.get("files")
+    commands = record.get("commands")
+    stdout = record.get("expected_stdout")
+    json_line = record.get("expected_json_line")
+    if (
+        not isinstance(name, str)
+        or not _is_text_files(files)
+        or not isinstance(commands, list)
+        or not isinstance(stdout, (str, type(None)))
+        or not isinstance(json_line, (str, type(None)))
+    ):
+        message = "Expected a name, text files, commands, and optional output"
+        raise ValueError(message)
+    _verify_example(
+        name=name,
+        files=files,
+        commands=[_read_command(command=command) for command in commands],
+        expected_stdout=stdout,
+        expected_json_line=json_line,
+    )
+    return name
+
+
+def _read_command(*, command: object) -> _ExampleCommand:
+    """Read a command's argument list and stderr policy from JSON."""
+    if isinstance(command, dict) and not command.keys() - {
+        "args",
+        "reject_stderr",
+    }:
+        args = command.get("args")
+        reject_stderr = command.get("reject_stderr", False)
+        if _is_text_list(args) and isinstance(reject_stderr, bool):
+            return _ExampleCommand(args=args, reject_stderr=reject_stderr)
+    message = "Expected command args as strings and optional reject_stderr"
+    raise ValueError(message)
+
+
+def _is_text_files(value: object, /) -> TypeGuard[dict[str, str]]:
+    """Check that the file mapping contains text names and contents."""
+    return isinstance(value, dict) and all(
+        isinstance(name, str) and isinstance(content, str)
+        for name, content in value.items()
+    )
+
+
+def _is_text_list(value: object, /) -> TypeGuard[list[str]]:
+    """Check that all arguments are strings."""
+    return isinstance(value, list) and all(
+        isinstance(arg, str) for arg in value
+    )
+
+
+def _verify_example(
     *,
     name: str,
     files: Mapping[str, str],
-    commands: Sequence[ExampleCommand],
-    expected_stdout: str | None = None,
-    expected_json_line: str | None = None,
-    timeout_seconds: float = 60,
+    commands: Sequence[_ExampleCommand],
+    expected_stdout: str | None,
+    expected_json_line: str | None,
 ) -> None:
     """Write UTF-8 files, run commands in order, and check the final
     output.
@@ -39,7 +123,6 @@ def verify_example(
         commands: Build and execution commands, passed without a shell.
         expected_stdout: Exact output to check after any JSON line is consumed.
         expected_json_line: Expected JSON on the first output line.
-        timeout_seconds: Maximum duration of each command.
 
     Raises:
         RuntimeError: A command or output check failed.
@@ -64,7 +147,6 @@ def verify_example(
                 name=name,
                 directory=directory,
                 command=command,
-                timeout_seconds=timeout_seconds,
             )
 
     if expected_json_line is not None:
@@ -95,8 +177,7 @@ def _run(
     *,
     name: str,
     directory: Path,
-    command: ExampleCommand,
-    timeout_seconds: float,
+    command: _ExampleCommand,
 ) -> str:
     """Run one stage and include its command and output in any
     diagnostic.
@@ -111,7 +192,7 @@ def _run(
             capture_output=True,
             check=False,
             text=True,
-            timeout=timeout_seconds,
+            timeout=60,
         )
     except (OSError, subprocess.TimeoutExpired) as error:
         message = f"{name}: {list(command.args)!r}: {error}"

@@ -1,49 +1,67 @@
-"""Tests for running prepared examples."""
+"""Tests for the prepared examples command."""
 
+import json
 import sys
 
 import pytest
+from click.testing import CliRunner, Result
 
-from doccmd.execution import ExampleCommand, verify_example
+from doccmd import main
+
+
+def _invoke(*, record: object) -> Result:
+    return CliRunner().invoke(
+        cli=main,
+        args=["--verify-examples", "-"],
+        input=json.dumps(obj=record) + "\n",
+    )
 
 
 def test_verify_example_runs_commands_in_order() -> None:
     """Build and run an example using a shared temporary directory."""
-    verify_example(
-        name="example",
-        files={
+    record = {
+        "name": "example",
+        "files": {
             "example.py": (
                 'print(\'{"second": true, "first": 1}\')\nprint("ok")\n'
             )
         },
-        commands=[
-            ExampleCommand(
-                args=[sys.executable, "-m", "py_compile", "example.py"]
-            ),
-            ExampleCommand(
-                args=[sys.executable, "example.py"], reject_stderr=True
-            ),
+        "commands": [
+            {"args": [sys.executable, "-m", "py_compile", "example.py"]},
+            {"args": [sys.executable, "example.py"], "reject_stderr": True},
         ],
-        expected_json_line='{"first": 1, "second": true}',
-        expected_stdout="ok\n",
+        "expected_json_line": '{"first": 1, "second": true}',
+        "expected_stdout": "ok\n",
+    }
+    result = CliRunner().invoke(
+        cli=main,
+        args=["--verify-examples", "-"],
+        input="\n".join(
+            (json.dumps(obj=record), json.dumps(obj=record | {"name": "next"}))
+        ),
     )
+    assert result.exit_code == 0, result.output
+    assert result.stdout == "example\nnext\n"
 
 
-def test_verify_example_allows_stderr_and_unchecked_output() -> None:
-    """Keep diagnostics on stderr when the example permits them."""
-    verify_example(
-        name="example",
-        files={},
-        commands=[
-            ExampleCommand(
-                args=[
-                    sys.executable,
-                    "-c",
-                    "import sys; sys.stderr.write('warning')",
-                ]
-            ),
-        ],
+def test_verify_examples_allows_stderr() -> None:
+    """Allow diagnostics on stderr by default."""
+    result = _invoke(
+        record={
+            "name": "example",
+            "files": {},
+            "commands": [
+                {
+                    "args": [
+                        sys.executable,
+                        "-c",
+                        "import sys; sys.stderr.write('warning')",
+                    ]
+                },
+            ],
+        }
     )
+    assert result.exit_code == 0, result.output
 
 
 @pytest.mark.parametrize(
@@ -68,34 +86,24 @@ def test_verify_example_reports_failure(
     expected_stdout: str | None,
     message: str,
 ) -> None:
-    """Include the example name and the reason the check failed."""
-    with pytest.raises(
-        expected_exception=RuntimeError,
-        match=f"example: .*{message}",
-    ):
-        verify_example(
-            name="example",
-            files={},
-            commands=[
-                ExampleCommand(
-                    args=[sys.executable, "-c", source], reject_stderr=True
-                ),
+    """Include the example name and failure in the CLI diagnostic."""
+    result = _invoke(
+        record={
+            "name": "example",
+            "files": {},
+            "commands": [
+                {
+                    "args": [sys.executable, "-c", source],
+                    "reject_stderr": True,
+                }
             ],
-            expected_json_line=expected_json_line,
-            expected_stdout=expected_stdout,
-        )
-
-
-def test_verify_example_reports_start_failure() -> None:
-    """Report the failed attempt to launch a command."""
-    with pytest.raises(
-        expected_exception=RuntimeError, match="missing executable"
-    ):
-        verify_example(
-            name="example",
-            files={},
-            commands=[ExampleCommand(args=["./missing executable"])],
-        )
+            "expected_json_line": expected_json_line,
+            "expected_stdout": expected_stdout,
+        }
+    )
+    assert result.exit_code == 1
+    assert "Example on line 1: example:" in result.stderr
+    assert message in result.stderr
 
 
 @pytest.mark.parametrize(
@@ -104,20 +112,55 @@ def test_verify_example_reports_start_failure() -> None:
         ({}, [], "at least one command"),
         (
             {"../outside": "outside"},
-            [ExampleCommand(args=[sys.executable])],
+            [{"args": [sys.executable]}],
             "plain filename",
         ),
         (
             {"..": "outside"},
-            [ExampleCommand(args=[sys.executable])],
+            [{"args": [sys.executable]}],
             "plain filename",
         ),
-        ({}, [ExampleCommand(args=[])], "arguments cannot be empty"),
+        ({}, [{"args": []}], "arguments cannot be empty"),
+        ({}, [{"args": [1]}], "Expected command args"),
+        ({}, [{"args": "python"}], "Expected command args"),
+        ({}, ["python"], "Expected command args"),
+        ({}, [{"args": [], "stderr": True}], "Expected command args"),
+        ({}, [{"args": ["./missing executable"]}], "missing executable"),
+        ({"example.py": 1}, [], "Expected a name, text files"),
     ],
 )
 def test_verify_example_rejects_invalid_preparation(
-    *, files: dict[str, str], commands: list[ExampleCommand], message: str
+    *, files: dict[str, object], commands: list[object], message: str
 ) -> None:
-    """Reject invalid filenames and command sequences."""
-    with pytest.raises(expected_exception=ValueError, match=message):
-        verify_example(name="example", files=files, commands=commands)
+    """Report invalid example inputs and unavailable executables."""
+    result = _invoke(
+        record={"name": "example", "files": files, "commands": commands}
+    )
+    assert result.exit_code == 1
+    assert message in result.stderr
+
+
+def test_verify_examples_invalid_record() -> None:
+    """Identify malformed records by line number."""
+    result = CliRunner().invoke(
+        cli=main, args=["--verify-examples", "-"], input="{}\n"
+    )
+    assert result.exit_code == 1
+    assert "Example on line 1: Expected a name" in result.stderr
+
+
+def test_verify_examples_unknown_field() -> None:
+    """Reject unsupported fields instead of skipping assertions."""
+    result = _invoke(record={"unexpected_stdout": "example"})
+    assert result.exit_code == 1
+    assert "Expected an example object with supported fields" in result.stderr
+
+
+def test_verify_examples_resilient_parsing() -> None:
+    """Skip example execution when Click is only completing arguments."""
+    with main.make_context(
+        info_name="doccmd",
+        args=["--verify-examples", "-"],
+        resilient_parsing=True,
+    ) as context:
+        assert context.resilient_parsing
