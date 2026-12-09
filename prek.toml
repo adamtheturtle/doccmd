@@ -12,7 +12,7 @@ default_install_hook_types = [
 repo = "meta"
 hooks = [
   {
-    id = "check-useless-excludes",
+    id = "check-useless-excludes", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   }
 ]
@@ -22,7 +22,7 @@ repo = "https://github.com/NixOS/nixfmt"
 rev = "v1.4.0"
 hooks = [
   {
-    id = "nixfmt",
+    id = "nixfmt", groups = ["lint-manual"],
     stages = ["manual"]
   }
 ]
@@ -32,58 +32,58 @@ repo = "https://github.com/pre-commit/pre-commit-hooks"
 rev = "v6.0.0"
 hooks = [
   {
-    id = "check-added-large-files",
+    id = "check-added-large-files", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-case-conflict",
+    id = "check-case-conflict", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-executables-have-shebangs",
+    id = "check-executables-have-shebangs", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-merge-conflict",
+    id = "check-merge-conflict", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-shebang-scripts-are-executable",
+    id = "check-shebang-scripts-are-executable", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-symlinks",
+    id = "check-symlinks", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-json",
+    id = "check-json", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-toml",
+    id = "check-toml", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-vcs-permalinks",
+    id = "check-vcs-permalinks", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "check-yaml",
+    id = "check-yaml", groups = ["lint-pre-commit"],
     stages = ["pre-commit"]
   },
   {
-    id = "end-of-file-fixer",
+    id = "end-of-file-fixer", groups = ["lint-pre-commit"],
     priority = 100,
     stages = ["pre-commit"]
   },
   {
-    id = "file-contents-sorter",
+    id = "file-contents-sorter", groups = ["lint-pre-commit"],
     priority = 110,
     files = { glob = "**/spelling_private_dict.txt" },
     stages = ["pre-commit"]
   },
   {
-    id = "trailing-whitespace",
+    id = "trailing-whitespace", groups = ["lint-pre-commit"],
     priority = 120,
     exclude = { glob = "tests/snapshots/**/*.snap" },
     stages = ["pre-commit"]
@@ -95,22 +95,22 @@ repo = "https://github.com/pre-commit/pygrep-hooks"
 rev = "v1.10.0"
 hooks = [
   {
-    id = "rst-directive-colons",
+    id = "rst-directive-colons", groups = ["lint-pre-commit"],
     priority = 130,
     stages = ["pre-commit"]
   },
   {
-    id = "rst-inline-touching-normal",
+    id = "rst-inline-touching-normal", groups = ["lint-pre-commit"],
     priority = 140,
     stages = ["pre-commit"]
   },
   {
-    id = "text-unicode-replacement-char",
+    id = "text-unicode-replacement-char", groups = ["lint-pre-commit"],
     priority = 150,
     stages = ["pre-commit"]
   },
   {
-    id = "rst-backticks",
+    id = "rst-backticks", groups = ["lint-pre-commit"],
     priority = 160,
     stages = ["pre-commit"]
   }
@@ -120,7 +120,7 @@ hooks = [
 repo = "local"
 hooks = [
   {
-    id = "patch-linter",
+    id = "patch-linter", groups = ["lint-pre-commit"],
     name = "Check tests for patching",
     entry = "uv run --locked --group=dev patch-linter",
     language = "python",
@@ -129,7 +129,7 @@ hooks = [
     stages = ["pre-commit"],
   },
   {
-    id = "actionlint",
+    id = "actionlint", groups = ["lint-pre-commit"],
     priority = 500,
     name = "actionlint",
     entry = "uv run --group=dev actionlint",
@@ -140,7 +140,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "hadolint",
+    id = "hadolint", groups = ["lint-pre-commit"],
     priority = 500,
     name = "hadolint",
     entry = "uv run --group=dev hadolint",
@@ -150,7 +150,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "pydocstringformatter",
+    id = "pydocstringformatter", groups = ["lint-pre-commit"],
     priority = 170,
     name = "pydocstringformatter",
     entry = "uv run --group=dev pydocstringformatter",
@@ -160,7 +160,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "shellcheck",
+    id = "shellcheck", groups = ["lint-pre-commit"],
     priority = 500,
     name = "shellcheck",
     entry = "uv run --group=dev shellcheck --shell=bash",
@@ -170,7 +170,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "shellcheck-docs",
+    id = "shellcheck-docs", groups = ["lint-pre-commit"],
     priority = 500,
     name = "shellcheck-docs",
     entry = 'uv run --group=dev doccmd --no-write-to-file --language=shell --language=console --command="shellcheck --shell=bash"',
@@ -183,7 +183,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "shfmt",
+    id = "shfmt", groups = ["lint-pre-commit"],
     priority = 180,
     name = "shfmt",
     entry = "uv run --group=dev shfmt --write --space-redirects --indent=4",
@@ -193,7 +193,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "shfmt-docs",
+    id = "shfmt-docs", groups = ["lint-pre-commit"],
     priority = 190,
     name = "shfmt-docs",
     entry = 'uv run --group=dev doccmd --language=shell --language=console --skip-marker=shfmt --no-pad-file --command="shfmt --write --space-redirects --indent=4"',
@@ -206,7 +206,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "mypy",
+    id = "mypy", groups = ["lint-pre-push"],
     priority = 520,
     name = "mypy",
     stages = ["pre-push"],
@@ -220,7 +220,7 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "mypy-docs",
+    id = "mypy-docs", groups = ["lint-pre-push"],
     priority = 540,
     name = "mypy-docs",
     stages = ["pre-push"],
@@ -233,7 +233,7 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "check-manifest",
+    id = "check-manifest", groups = ["lint-pre-push"],
     priority = 520,
     name = "check-manifest",
     stages = ["pre-push"],
@@ -243,7 +243,7 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "pyright",
+    id = "pyright", groups = ["lint-pre-push"],
     priority = 520,
     name = "pyright",
     stages = ["pre-push"],
@@ -257,7 +257,7 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "pyright-docs",
+    id = "pyright-docs", groups = ["lint-pre-push"],
     priority = 540,
     name = "pyright-docs",
     stages = ["pre-push"],
@@ -270,7 +270,7 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "vulture",
+    id = "vulture", groups = ["lint-pre-commit"],
     priority = 510,
     name = "vulture",
     entry = "uv run --group=dev -m vulture .",
@@ -281,7 +281,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "vulture-docs",
+    id = "vulture-docs", groups = ["lint-pre-commit"],
     priority = 510,
     name = "vulture docs",
     entry = 'uv run --group=dev doccmd --no-write-to-file --language=python --command="vulture"',
@@ -294,7 +294,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "pyroma",
+    id = "pyroma", groups = ["lint-pre-commit"],
     priority = 510,
     name = "pyroma",
     entry = "uv run --group=dev -m pyroma --min 10 .",
@@ -305,7 +305,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "deptry",
+    id = "deptry", groups = ["lint-pre-commit"],
     priority = 510,
     name = "deptry",
     entry = "uv run --group=dev -m deptry src/",
@@ -315,7 +315,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "pylint",
+    id = "pylint", groups = ["lint-manual"],
     name = "pylint",
     entry = "uv run --group=dev -m pylint src/ tests/ docs/",
     language = "python",
@@ -324,7 +324,7 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "pylint-docs",
+    id = "pylint-docs", groups = ["lint-manual"],
     name = "pylint-docs",
     entry = 'uv run --group=dev doccmd --no-write-to-file --language=python --command="pylint"',
     language = "python",
@@ -336,7 +336,7 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "format-dedent",
+    id = "format-dedent", groups = ["lint-pre-commit"],
     name = "Format multiline strings with dedent",
     entry = "uv run --locked --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write --keyword-argument --line-length 79",
     language = "python",
@@ -347,7 +347,7 @@ hooks = [
     priority = 199,
   },
   {
-    id = "ruff-check-fix",
+    id = "ruff-check-fix", groups = ["lint-pre-commit"],
     priority = 200,
     name = "Ruff check fix",
     entry = "uv run --group=dev -m ruff check --fix",
@@ -357,7 +357,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "ruff-check-fix-docs",
+    id = "ruff-check-fix-docs", groups = ["lint-pre-commit"],
     priority = 210,
     name = "Ruff check fix docs",
     entry = 'uv run --group=dev doccmd --language=python --command="ruff check --fix"',
@@ -370,7 +370,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "ruff-format-fix",
+    id = "ruff-format-fix", groups = ["lint-pre-commit"],
     priority = 220,
     name = "Ruff format",
     entry = "uv run --group=dev -m ruff format",
@@ -380,7 +380,7 @@ hooks = [
     stages = ["pre-commit"]
   },
   {
-    id = "ruff-format-fix-docs",
+    id = "ruff-format-fix-docs", groups = ["lint-pre-commit"],
     priority = 230,
     name = "Ruff format docs",
     entry = """
@@ -395,7 +395,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "strict-kwargs-fix",
+    id = "strict-kwargs-fix", groups = ["lint-pre-commit"],
     priority = 240,
     name = "strict-kwargs",
     entry = "uv run --group=dev strict-kwargs check --fix",
@@ -406,7 +406,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     require_serial = true
   },
   {
-    id = "no-defaults",
+    id = "no-defaults", groups = ["lint-pre-commit"],
     priority = 510,
     name = "no-defaults",
     entry = "uv run --group=dev no-defaults",
@@ -417,7 +417,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     require_serial = true
   },
   {
-    id = "no-tuple-returns",
+    id = "no-tuple-returns", groups = ["lint-pre-commit"],
     priority = 510,
     name = "no-tuple-returns",
     entry = "uv run --group=dev no-tuple-returns",
@@ -429,7 +429,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     require_serial = true
   },
   {
-    id = "vale-sync",
+    id = "vale-sync", groups = ["lint-pre-commit"],
     priority = 250,
     name = "vale sync",
     entry = "uv run --group=dev vale sync",
@@ -440,7 +440,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "snapper",
+    id = "snapper", groups = ["lint-pre-commit"],
     priority = 260,
     name = "snapper",
     entry = "uv run --group=dev snapper --native --max-width 0 --in-place",
@@ -454,7 +454,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "vale",
+    id = "vale", groups = ["lint-pre-commit"],
     priority = 500,
     name = "vale",
     entry = "uv run --group=dev vale",
@@ -468,7 +468,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "doc8",
+    id = "doc8", groups = ["lint-pre-commit"],
     priority = 500,
     name = "doc8",
     entry = "uv run --group=dev -m doc8",
@@ -478,7 +478,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "interrogate",
+    id = "interrogate", groups = ["lint-pre-commit"],
     priority = 510,
     name = "interrogate",
     entry = "uv run --group=dev -m interrogate",
@@ -489,7 +489,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "interrogate-docs",
+    id = "interrogate-docs", groups = ["lint-pre-commit"],
     priority = 510,
     name = "interrogate docs",
     entry = 'uv run --group=dev doccmd --no-write-to-file --language=python --command="interrogate"',
@@ -502,7 +502,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "pyproject-fmt-fix",
+    id = "pyproject-fmt-fix", groups = ["lint-pre-commit"],
     priority = 270,
     name = "pyproject-fmt",
     entry = "uv run --group=dev pyproject-fmt",
@@ -513,7 +513,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "linkcheck",
+    id = "linkcheck", groups = ["lint-manual"],
     name = "linkcheck",
     entry = "uv run --group=dev sphinx-build -M linkcheck docs/source docs/build -W",
     language = "python",
@@ -523,7 +523,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "spelling",
+    id = "spelling", groups = ["lint-manual"],
     name = "spelling",
     entry = "uv run --group=dev sphinx-build -M spelling docs/source docs/build -W",
     language = "python",
@@ -533,7 +533,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "docs",
+    id = "docs", groups = ["lint-manual"],
     name = "Build Documentation",
     entry = "uv run --group=dev sphinx-build -M html docs/source docs/build -W",
     language = "python",
@@ -542,7 +542,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "pyright-verifytypes",
+    id = "pyright-verifytypes", groups = ["lint-pre-push"],
     priority = 530,
     name = "pyright-verifytypes",
     stages = ["pre-push"],
@@ -553,7 +553,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "ty",
+    id = "ty", groups = ["lint-pre-push"],
     priority = 520,
     name = "ty",
     stages = ["pre-push"],
@@ -567,7 +567,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "ty-docs",
+    id = "ty-docs", groups = ["lint-pre-push"],
     priority = 540,
     name = "ty-docs",
     stages = ["pre-push"],
@@ -580,7 +580,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "pyrefly",
+    id = "pyrefly", groups = ["lint-pre-push"],
     priority = 520,
     name = "pyrefly",
     stages = ["pre-push"],
@@ -594,7 +594,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "pyrefly-coverage",
+    id = "pyrefly-coverage", groups = ["lint-pre-push"],
     priority = 530,
     name = "pyrefly coverage",
     stages = ["pre-push"],
@@ -608,7 +608,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "pyrefly-docs",
+    id = "pyrefly-docs", groups = ["lint-pre-push"],
     priority = 540,
     name = "pyrefly-docs",
     stages = ["pre-push"],
@@ -621,7 +621,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     additional_dependencies = ["uv==0.11.7"]
   },
   {
-    id = "yamlfix",
+    id = "yamlfix", groups = ["lint-pre-commit"],
     priority = 280,
     name = "yamlfix",
     entry = "uv run --group=dev yamlfix",
@@ -631,7 +631,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "zizmor",
+    id = "zizmor", groups = ["lint-pre-commit"],
     priority = 500,
     name = "zizmor",
     entry = "uv run --group=dev zizmor --strict-collection .github",
@@ -642,7 +642,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "sphinx-lint",
+    id = "sphinx-lint", groups = ["lint-pre-commit"],
     priority = 500,
     name = "sphinx-lint",
     entry = "uv run --group=dev sphinx-lint --enable=all --disable=line-too-long --ignore=docs/build",
@@ -652,7 +652,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     stages = ["pre-commit"]
   },
   {
-    id = "uv-lock",
+    id = "uv-lock", groups = ["lint-pre-commit"],
     priority = 510,
     name = "uv lock",
     entry = "uv lock --locked",
@@ -668,7 +668,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
 repo = "local"
 hooks = [
   {
-    id = "pydoclint",
+    id = "pydoclint", groups = ["lint-pre-commit"],
     name = "Check Python docstrings",
     entry = "uv run --group=dev pydoclint src docs tests",
     language = "python",
@@ -683,7 +683,7 @@ hooks = [
 repo = "local"
 hooks = [
   {
-    id = "fixit",
+    id = "fixit", groups = ["lint-pre-commit"],
     name = "Check Python code with Fixit",
     entry = "uv run --project .github/fixit --locked --isolated fixit lint src docs tests",
     language = "python",
