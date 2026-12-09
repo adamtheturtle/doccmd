@@ -11,14 +11,12 @@ This allows you to run linters, formatters, and other tools against the code blo
 Verifying prepared examples
 ---------------------------
 
-Use ``doccmd --verify-examples examples.jsonl`` to verify examples that a
-documentation build has already exported. Use ``-`` to read from standard input.
-Each line is a JSON object containing a ``name``, a ``files`` object mapping
-filenames to text, and a ``commands`` list. Each command has an ``args`` list
-and may set ``reject_stderr`` to ``true``.
+Use ``doccmd --verify-examples examples.jsonl`` to verify examples that a documentation build has already exported.
+Use ``-`` to read from standard input.
+Each line is a JSON object containing a ``name``, a ``files`` object mapping filenames to text, and a ``commands`` list.
+Each command has an ``args`` list and may set ``reject_stderr`` to ``true``.
 
-To check the final command's output, set ``expected_stdout`` to the exact
-text or ``expected_json_line`` to the JSON text expected on the first line.
+To check the final command's output, set ``expected_stdout`` to the exact text or ``expected_json_line`` to the JSON text expected on the first line.
 When you set both fields, ``expected_stdout`` checks the text after the JSON line.
 
 What does it work on?
