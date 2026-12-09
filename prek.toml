@@ -126,7 +126,6 @@ hooks = [
     language = "python",
     additional_dependencies = ["uv==0.11.7"],
     types = ["python"],
-    files = { glob = ["tests/**/*.py", "conftest.py"] },
     stages = ["pre-commit"],
   },
   {
