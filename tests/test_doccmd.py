@@ -1,6 +1,5 @@
 """Tests for `doccmd`."""
 
-import os
 import re
 import stat
 import subprocess
@@ -16,7 +15,7 @@ from ansi.colour.base import Graphic
 from ansi.colour.fx import reset
 from click.testing import CliRunner
 
-from doccmd import main
+from doccmd import WorkerDetection, main
 
 PARALLELISM_EXIT_CODE = 2  # CLI exit when parallel writes are disallowed
 
@@ -1802,7 +1801,6 @@ def test_workers_runs_commands(
 def test_workers_zero_requires_no_write_when_auto_parallel(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
     worker_flag: str,
 ) -> None:
     """
@@ -1819,8 +1817,8 @@ def test_workers_zero_requires_no_write_when_auto_parallel(
         """,
     )
     _ = rst_file.write_text(data=content, encoding="utf-8")
-    monkeypatch.setattr(target=os, name="cpu_count", value=lambda: 4)
     result = runner.invoke(
+        obj=WorkerDetection(cpu_count=lambda: 4),
         cli=main,
         args=[
             "--language",
@@ -1844,7 +1842,6 @@ def test_workers_zero_requires_no_write_when_auto_parallel(
 def test_workers_zero_allows_running_when_cpu_is_single(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
     worker_flag: str,
 ) -> None:
     """
@@ -1861,8 +1858,8 @@ def test_workers_zero_allows_running_when_cpu_is_single(
         """,
     )
     _ = rst_file.write_text(data=content, encoding="utf-8")
-    monkeypatch.setattr(target=os, name="cpu_count", value=lambda: 1)
     result = runner.invoke(
+        obj=WorkerDetection(cpu_count=lambda: 1),
         cli=main,
         args=[
             "--language",
@@ -1882,7 +1879,6 @@ def test_workers_zero_allows_running_when_cpu_is_single(
 def test_cpu_count_returns_none(
     *,
     tmp_path: Path,
-    monkeypatch: karva.MockEnv,
 ) -> None:
     """When os.cpu_count() returns None, workers default to 1."""
     runner = CliRunner()
@@ -1895,8 +1891,8 @@ def test_cpu_count_returns_none(
         """,
     )
     _ = rst_file.write_text(data=content, encoding="utf-8")
-    monkeypatch.setattr(target=os, name="cpu_count", value=lambda: None)
     result = runner.invoke(
+        obj=WorkerDetection(cpu_count=lambda: None),
         cli=main,
         args=[
             "--language",

@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 import textwrap
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
 from enum import StrEnum, auto, unique
@@ -657,13 +657,22 @@ def _get_temporary_file_extension(
     return given_file_extension
 
 
+@dataclass(frozen=True, kw_only=True)
+class WorkerDetection:
+    """CPU detection supplied by a caller invoking the CLI."""
+
+    cpu_count: Callable[[], int | None]
+
+
 @beartype
-def _resolve_workers(*, requested_workers: int) -> int:
+def _resolve_workers(
+    *, requested_workers: int, cpu_count: Callable[[], int | None]
+) -> int:
     """Resolve the input worker count, auto-detecting CPUs when zero."""
     if requested_workers != 0:
         return requested_workers
 
-    detected_cpus = os.cpu_count()
+    detected_cpus = cpu_count()
     if detected_cpus is None or detected_cpus < 1:
         return 1
     return detected_cpus
@@ -1848,8 +1857,16 @@ def main(
     """
     args = shlex.split(s=command)
     use_pty = use_pty_option.use_pty()
-    example_workers = _resolve_workers(requested_workers=example_workers)
-    document_workers = _resolve_workers(requested_workers=document_workers)
+    detection = click.get_current_context().find_object(
+        object_type=WorkerDetection
+    )
+    cpu_count = detection.cpu_count if detection is not None else os.cpu_count
+    example_workers = _resolve_workers(
+        requested_workers=example_workers, cpu_count=cpu_count
+    )
+    document_workers = _resolve_workers(
+        requested_workers=document_workers, cpu_count=cpu_count
+    )
 
     suffix_groups: Mapping[MarkupLanguage, Sequence[str]] = {
         replace(MYST_PARSER, name="MyST"): myst_suffixes,
