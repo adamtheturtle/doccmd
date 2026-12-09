@@ -11,11 +11,10 @@ This allows you to run linters, formatters, and other tools against the code blo
 Verifying prepared examples
 ---------------------------
 
-Use ``doccmd.execution.verify_example`` when a caller already has the example
-source, such as a snapshot exported by a documentation build. Supply the files
-for the temporary directory and a sequence of ``doccmd.execution.ExampleCommand``
-instances. Each command receives an argument list. The final command's output
-can be checked for exact text and an optional JSON value on its first line.
+Use ``doccmd.execution.verify_example`` when a caller already has the example source, such as a snapshot exported by a documentation build.
+Supply the files for the temporary directory and a sequence of ``doccmd.execution.ExampleCommand`` instances.
+Each command receives an argument list.
+The final command's output can be checked for exact text and an optional JSON value on its first line.
 
 What does it work on?
 ---------------------

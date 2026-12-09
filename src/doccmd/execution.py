@@ -30,7 +30,8 @@ def verify_example(
     expected_json_line: str | None = None,
     timeout_seconds: float = 60,
 ) -> None:
-    """Write UTF-8 files, run commands in order, and check the final output.
+    """Write UTF-8 files, run commands in order, and check the final
+    output.
 
     Args:
         name: Example name to include in diagnostics.
@@ -97,7 +98,9 @@ def _run(
     command: ExampleCommand,
     timeout_seconds: float,
 ) -> str:
-    """Run one stage and include its command and output in any diagnostic."""
+    """Run one stage and include its command and output in any
+    diagnostic.
+    """
     if not command.args:
         message = f"{name}: command arguments cannot be empty"
         raise ValueError(message)
