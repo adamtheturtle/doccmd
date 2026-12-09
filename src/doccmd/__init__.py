@@ -216,7 +216,9 @@ class _LogCommandEvaluator:
         """
         self._args = args
 
-    def __call__(self, example: Example) -> None:
+    # Vulture reports this method as unused when self is positional-only.
+    # https://github.com/jendrikseipp/vulture/pull/444
+    def __call__(self, example: Example, /) -> None:  # noqa: V103
         """Log the command before running it."""
         command_str = shlex.join(
             split_command=[str(object=item) for item in self._args],
@@ -233,6 +235,7 @@ def _validate_file_extension(
     ctx: click.Context | None,
     param: click.Parameter | None,
     value: str,
+    /,
 ) -> str:
     """Validate that the input string starts with a dot."""
     if not value.startswith("."):
@@ -246,11 +249,12 @@ def _validate_file_extension_or_none(
     ctx: click.Context | None,
     param: click.Parameter | None,
     value: str | None,
+    /,
 ) -> str | None:
     """Validate that the input string starts with a dot."""
     if value is None:
         return value
-    return _validate_file_extension(ctx=ctx, param=param, value=value)
+    return _validate_file_extension(ctx, param, value)
 
 
 @beartype
@@ -258,6 +262,7 @@ def _validate_temporary_file_name_prefix(
     ctx: click.Context | None,
     param: click.Parameter | None,
     value: str,
+    /,
 ) -> str:
     """Require the temporary-file prefix to be one path component."""
     posix_path = PurePosixPath(value)
@@ -280,6 +285,7 @@ def _validate_template(
     ctx: click.Context | None,
     param: click.Parameter | None,
     value: str,
+    /,
 ) -> str:
     """Validate that the template is valid and contains required
     placeholders.
@@ -345,9 +351,8 @@ def _validate_template(
     return value
 
 
-# The markup language definitions contain tuple fields.
 @beartype
-def _get_markup_language(  # noqa: NTR001
+def _get_markup_language(
     *,
     file_path: Path,
     suffix_map: Mapping[str, MarkupLanguage],
@@ -390,6 +395,7 @@ def _validate_no_empty_string(
     ctx: click.Context | None,
     param: click.Parameter | None,
     value: str,
+    /,
 ) -> str:
     """Validate that the input strings are not empty."""
     if value == "":
@@ -403,6 +409,7 @@ def _validate_command(
     ctx: click.Context | None,
     param: click.Parameter | None,
     value: str,
+    /,
 ) -> str:
     """Validate that the command is not empty and is well-formed."""
     try:
@@ -566,28 +573,28 @@ class _UsePty(StrEnum):
 
 
 @beartype
-def _log_info(message: str) -> None:
+def _log_info(*, message: str) -> None:
     """Log an info message."""
     styled_message = click.style(text=message, fg="green")
     click.echo(message=styled_message, err=True)
 
 
 @beartype
-def _log_warning(message: str) -> None:
+def _log_warning(*, message: str) -> None:
     """Log an error message."""
     styled_message = click.style(text=message, fg="yellow")
     click.echo(message=styled_message, err=True)
 
 
 @beartype
-def _log_error(message: str) -> None:
+def _log_error(*, message: str) -> None:
     """Log an error message."""
     styled_message = click.style(text=message, fg="red")
     click.echo(message=styled_message, err=True)
 
 
 @beartype
-def _detect_newline(content: str) -> str | None:
+def _detect_newline(*, content: str) -> str | None:
     """Detect the newline character used in the content."""
     for newline in ("\r\n", "\n", "\r"):
         if newline in content:
@@ -615,7 +622,7 @@ def _map_languages_to_suffix() -> dict[str, str]:
 
 
 @beartype
-def _get_group_directives(markers: Iterable[str]) -> Sequence[str]:
+def _get_group_directives(*, markers: Iterable[str]) -> Sequence[str]:
     """Group directives based on the provided markers."""
     directives: list[str] = []
 
@@ -626,7 +633,7 @@ def _get_group_directives(markers: Iterable[str]) -> Sequence[str]:
 
 
 @beartype
-def _get_skip_directives(markers: Iterable[str]) -> Iterable[str]:
+def _get_skip_directives(*, markers: Iterable[str]) -> Iterable[str]:
     """Skip directives based on the provided markers."""
     directives: list[str] = []
 
@@ -650,7 +657,7 @@ def _get_temporary_file_extension(
     return given_file_extension
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class WorkerDetection:
     """CPU detection supplied by a caller invoking the CLI."""
 
@@ -750,7 +757,7 @@ class _FatalProcessingError(Exception):
     immediately.
     """
 
-    def __init__(self, exit_code: int) -> None:
+    def __init__(self, *, exit_code: int) -> None:
         """Capture the exit code doccmd should terminate with."""
         self.exit_code = exit_code
         super().__init__()
@@ -1053,7 +1060,9 @@ class _DetectingPyconEvaluator:
         self._pycon_evaluator = pycon_evaluator
         self._regular_evaluator = regular_evaluator
 
-    def __call__(self, example: Example) -> str | None:
+    # Vulture reports this method as unused when self is positional-only.
+    # https://github.com/jendrikseipp/vulture/pull/444
+    def __call__(self, example: Example, /) -> str | None:  # noqa: V103
         """Run the appropriate evaluator based on content detection."""
         source = NOOP_SOURCE_PREPARER(example=example)
         if _is_pycon_source(source=source):
@@ -1086,6 +1095,28 @@ def _get_sybil(
     parse_sphinx_jinja2: bool,
 ) -> _SybilWithTempFileMaker:
     """Get a Sybil for running commands on the given file.
+
+    Args:
+        encoding: Encoding of the documentation and temporary files.
+        args: Command and arguments used to evaluate each example.
+        code_block_languages: Code block languages to evaluate.
+        pycon_languages: Languages treated as Python console examples.
+        detect_pycon_languages: Languages in which to detect console prompts.
+        temporary_file_extension: Suffix for each temporary source file.
+        temporary_file_name_prefix: Prefix for each temporary source file.
+        temporary_file_name_template: Template for temporary source names.
+        pad_temporary_file: Preserve source line numbers in temporary files.
+        write_to_file: Write command output back to the source document.
+        pad_groups: Preserve line positions when joining grouped blocks.
+        skip_directives: Directives that mark examples to skip.
+        group_markers: Markers that identify grouped blocks.
+        group_file: Evaluate matching blocks as one example per file.
+        group_mdx_by_attribute: MDX attribute that identifies groups.
+        use_pty: Run the evaluator command in a pseudo-terminal.
+        markup_language: Parser family for the documentation source.
+        log_command_evaluators: Evaluators used to log commands.
+        newline: Newline sequence to use, if specified.
+        parse_sphinx_jinja2: Parse Sphinx Jinja2 directives.
 
     Returns:
         The Sybil and the temporary-file-path maker it uses. The maker

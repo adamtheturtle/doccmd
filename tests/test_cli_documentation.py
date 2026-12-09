@@ -6,7 +6,7 @@ from pathlib import Path
 from sphinx.application import Sphinx
 
 
-def test_pty_default_in_command_reference(tmp_path: Path) -> None:
+def test_pty_default_in_command_reference(*, tmp_path: Path) -> None:
     """The terminal mode default is a usable command-line value."""
     source = tmp_path / "source"
     source.mkdir()
