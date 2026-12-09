@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "doccmd"
 description = "Run commands against code blocks in reStructuredText and Markdown files."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "markdown",
     "rst",
@@ -249,7 +249,7 @@ lint.preview = true
     "useless-suppression",
 ]
 "MESSAGES CONTROL".per-file-ignores = [
-    "doccmd_README_rst_*.py:invalid-name",
+    "doccmd_README_md_*.py:invalid-name",
 ]
 DEPRECATED_BUILTINS.bad-functions = [
     # Use Pylint until Ruff can ban bare builtin calls, or until custom rules
