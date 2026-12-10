@@ -2,11 +2,17 @@ File names and linter ignores
 -----------------------------
 
 ``doccmd`` creates temporary files for each code block in the documentation file.
-Each file is created in its own uniquely-named directory alongside the documentation file.
+By default, each file is created in its own uniquely-named directory alongside the documentation file.
 This isolation means that examples running in parallel (see :option:`doccmd --example-workers`) cannot enumerate or race each other's temporary files.
 The directory name uses the same prefix as the temporary file (see below), so linter per-file-ignore patterns such as ``*doccmd_*`` continue to match the file's path.
 Each generated directory is a package with an ``__init__.py``.
 The generated file name is a valid module name for linters.
+
+Use :option:`doccmd --temporary-root` to place the generated directories under an existing directory of your choice.
+A directory outside the checkout keeps the temporary files out of tools that scan the checkout while ``doccmd`` is running.
+``doccmd`` removes its generated directories after running the examples.
+Commands still run from the directory where you invoked ``doccmd``.
+If a command discovers its configuration relative to the input file, pass the project's configuration explicitly when using an external directory.
 
 By default, files are named using the pattern ``{prefix}_{source}_l{line}__{unique}_{suffix}``, where:
 
