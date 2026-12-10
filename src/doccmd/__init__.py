@@ -86,17 +86,20 @@ class _TempFilePathMaker:
         self,
         *,
         prefix: str,
+        root: Path | None,
         suffix: str,
         template: str,
     ) -> None:
-        """Initialize with the prefix, suffix, and template.
+        """Initialize with the root and naming options.
 
         Args:
             prefix: The prefix for the temporary file name.
+            root: Override the parent directory for temporary packages.
             suffix: The suffix (extension) for the temporary file.
             template: The template for the temporary file name.
         """
         self._prefix = prefix
+        self._root = root
         self._suffix = suffix
         self._template = template
         self._lock = Lock()
@@ -109,9 +112,9 @@ class _TempFilePathMaker:
     ) -> Path:
         """Create a temporary file path for an example.
 
-        Each example's file is placed in its own unique directory
-        (a sibling of the source file) rather than directly alongside
-        the source file. When ``doccmd`` runs examples in parallel,
+        Each example's file is placed in its own unique directory.
+        By default, that directory is a sibling of the source file.
+        When ``doccmd`` runs examples in parallel,
         commands that scan a directory for files (for example
         ``pyright`` with no ``include``) would otherwise enumerate, and
         then race the deletion of, another concurrently-running worker's
@@ -158,7 +161,8 @@ class _TempFilePathMaker:
         # The directory name keeps the prefix so that linter
         # per-file-ignore patterns such as ``*doccmd_*`` continue to
         # match the temporary file's path.
-        directory = source_path.parent / f"{self._prefix}_{uuid4().hex}"
+        root = source_path.parent if self._root is None else self._root
+        directory = root / f"{self._prefix}_{uuid4().hex}"
         directory.mkdir(parents=True, exist_ok=True)
         # Make the directory a regular package so that the temporary
         # file is not treated as part of an implicit namespace package.
@@ -791,6 +795,7 @@ def _process_file_path(
     pad_groups: bool,
     temporary_file_name_prefix: str,
     temporary_file_name_template: str,
+    temporary_root: Path | None,
     given_temporary_file_extension: str | None,
     skip_directives: Iterable[str],
     group_markers: Iterable[str],
@@ -847,6 +852,7 @@ def _process_file_path(
             temporary_file_extension=temporary_file_extension,
             temporary_file_name_prefix=temporary_file_name_prefix,
             temporary_file_name_template=temporary_file_name_template,
+            temporary_root=temporary_root,
             skip_directives=skip_directives,
             group_markers=group_markers,
             group_file=group_file,
@@ -877,6 +883,7 @@ def _process_file_path(
             temporary_file_extension=temporary_file_extension,
             temporary_file_name_prefix=temporary_file_name_prefix,
             temporary_file_name_template=temporary_file_name_template,
+            temporary_root=temporary_root,
             skip_directives=skip_directives,
             group_markers=group_markers,
             group_file=group_file,
@@ -1081,6 +1088,7 @@ def _get_sybil(
     temporary_file_extension: str,
     temporary_file_name_prefix: str,
     temporary_file_name_template: str,
+    temporary_root: Path | None,
     pad_temporary_file: bool,
     write_to_file: bool,
     pad_groups: bool,
@@ -1105,6 +1113,7 @@ def _get_sybil(
         temporary_file_extension: Suffix for each temporary source file.
         temporary_file_name_prefix: Prefix for each temporary source file.
         temporary_file_name_template: Template for temporary source names.
+        temporary_root: Override the parent directory for temporary packages.
         pad_temporary_file: Preserve source line numbers in temporary files.
         write_to_file: Write command output back to the source document.
         pad_groups: Preserve line positions when joining grouped blocks.
@@ -1139,6 +1148,7 @@ def _get_sybil(
 
     temp_file_path_maker = _TempFilePathMaker(
         prefix=temporary_file_name_prefix,
+        root=temporary_root,
         suffix=temporary_file_extension,
         template=temporary_file_name_template,
     )
@@ -1522,6 +1532,19 @@ def _get_sybil(
 @cloup.option_group(
     "Temporary file options",
     cloup.option(
+        "--temporary-root",
+        type=click.Path(
+            exists=True,
+            file_okay=False,
+            resolve_path=True,
+            path_type=Path,
+        ),
+        help=(
+            "An existing directory in which to create temporary packages. "
+            "By default, each package is created beside its source document."
+        ),
+    ),
+    cloup.option(
         "temporary_file_extension",
         "--temporary-file-extension",
         type=str,
@@ -1825,6 +1848,7 @@ def main(
     temporary_file_extension: str | None,
     temporary_file_name_prefix: str,
     temporary_file_name_template: str,
+    temporary_root: Path | None,
     pad_file: bool,
     write_to_file: bool,
     pad_groups: bool,
@@ -1946,6 +1970,7 @@ def main(
                         pad_groups=pad_groups,
                         temporary_file_name_prefix=temporary_file_name_prefix,
                         temporary_file_name_template=temporary_file_name_template,
+                        temporary_root=temporary_root,
                         given_temporary_file_extension=given_temporary_file_extension,
                         skip_directives=skip_directives,
                         group_markers=group_markers,
@@ -1979,6 +2004,7 @@ def main(
                     pad_groups=pad_groups,
                     temporary_file_name_prefix=temporary_file_name_prefix,
                     temporary_file_name_template=temporary_file_name_template,
+                    temporary_root=temporary_root,
                     given_temporary_file_extension=given_temporary_file_extension,
                     skip_directives=skip_directives,
                     group_markers=group_markers,

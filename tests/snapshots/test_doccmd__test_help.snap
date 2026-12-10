@@ -1,5 +1,5 @@
 ---
-source: test_doccmd.py:35::test_help
+source: test_doccmd.py:34::test_help
 ---
 Usage: doccmd [OPTIONS] [DOCUMENT_PATHS]...
 
@@ -128,6 +128,9 @@ Grouping options:
                                   on them.
 
 Temporary file options:
+  --temporary-root DIRECTORY      An existing directory in which to create
+                                  temporary packages. By default, each package
+                                  is created beside its source document.
   --temporary-file-extension TEXT
                                   The file extension to give to the temporary
                                   file made from the code block. By default, the

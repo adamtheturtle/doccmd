@@ -1072,6 +1072,47 @@ def test_given_temporary_file_extension_no_leading_period(
     assert result.stderr == expected_stderr
 
 
+def test_temporary_root(*, tmp_path: Path) -> None:
+    """Run the example from the requested temporary root and clean up."""
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    rst_file = checkout / "example.rst"
+    temporary_root = tmp_path / "scratch"
+    temporary_root.mkdir()
+    _ = rst_file.write_text(
+        data=textwrap.dedent(
+            text="""\
+            .. code-block:: python
+
+                from pathlib import Path
+
+                print(Path(__file__).resolve())
+                print(Path.cwd().resolve())
+            """,
+        ),
+        encoding="utf-8",
+    )
+    result = CliRunner().invoke(
+        cli=main,
+        args=[
+            "--language",
+            "python",
+            "--temporary-root",
+            str(object=temporary_root),
+            "--command",
+            f'"{Path(sys.executable).as_posix()}"',
+            str(object=rst_file),
+        ],
+        catch_exceptions=False,
+    )
+
+    assert result.exit_code == 0, (result.stdout, result.stderr)
+    file_name, working_directory = result.stdout.splitlines()
+    assert Path(file_name).parent.parent == temporary_root.resolve()
+    assert Path(working_directory) == Path.cwd().resolve()
+    assert next(temporary_root.iterdir(), None) is None
+
+
 def test_given_prefix(*, tmp_path: Path) -> None:
     """It is possible to specify a prefix for the temporary file."""
     runner = CliRunner()
