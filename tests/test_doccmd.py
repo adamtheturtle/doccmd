@@ -1110,7 +1110,7 @@ def test_temporary_root(*, tmp_path: Path) -> None:
     file_name, working_directory = result.stdout.splitlines()
     assert Path(file_name).parent.parent == temporary_root.resolve()
     assert Path(working_directory) == Path.cwd().resolve()
-    assert list(temporary_root.iterdir()) == []
+    assert not list(temporary_root.iterdir())
 
 
 def test_given_prefix(*, tmp_path: Path) -> None:
