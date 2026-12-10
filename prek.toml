@@ -273,8 +273,7 @@ hooks = [
     id = "vulture", groups = ["lint-pre-commit"],
     priority = 510,
     name = "vulture",
-    # The documentation hook checks doccmd temporary Python files separately.
-    entry = "uv run --group=dev -m vulture --exclude .venv,_setuptools_scm_version.py,*/doccmd_*.py,*/doccmd_*/* .",
+    entry = "uv run --group=dev -m vulture .",
     language = "python",
     types_or = ["python"],
     pass_filenames = false,
@@ -285,7 +284,7 @@ hooks = [
     id = "vulture-docs", groups = ["lint-pre-commit"],
     priority = 510,
     name = "vulture docs",
-    entry = 'uv run --group=dev doccmd --no-write-to-file --language=python --command="vulture"',
+    entry = 'uv run --group=dev doccmd --no-write-to-file --language=python --command="vulture --exclude .venv,_setuptools_scm_version.py"',
     language = "python",
     types_or = [
       "markdown",
