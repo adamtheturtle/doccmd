@@ -3,6 +3,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      existing_tag:
+        description: Finish publishing an existing PyPI release from its tag
+        required: false
+        type: string
   workflow_call:
     secrets:
       WINGET_TOKEN:
@@ -27,7 +32,7 @@ jobs:
     name: Publish a release
     runs-on: ubuntu-latest
     outputs:
-      new_tag: ${{ steps.tag_version.outputs.new_tag }}
+      new_tag: ${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
       wheel_filename: ${{ steps.build-wheel.outputs.wheel_filename }}
 
     # Specifying an environment is strongly recommended by PyPI.
@@ -61,6 +66,7 @@ jobs:
           cache-dependency-glob: '**/pyproject.toml'
 
       - name: Calver calculate version
+        if: inputs.existing_tag == ''
         uses: StephaneBour/actions-calver@master
         id: calver
         with:
@@ -70,6 +76,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Assemble native Markdown release notes
+        if: inputs.existing_tag == ''
         env:
           RELEASE: ${{ steps.calver.outputs.release }}
         run: |
@@ -79,6 +86,7 @@ jobs:
 
       - uses: stefanzweifel/git-auto-commit-action@v7
         id: commit
+        if: inputs.existing_tag == ''
         with:
           commit_message: Bump CHANGELOG
           file_pattern: CHANGELOG.md docs/source/changelog newsfragments
@@ -86,6 +94,7 @@ jobs:
           skip_dirty_check: true
 
       - name: Bump version and push tag
+        if: inputs.existing_tag == ''
         id: tag_version
         uses: mathieudutour/github-tag-action@v7
         with:
@@ -94,10 +103,17 @@ jobs:
           tag_prefix: ''
           commit_sha: ${{ steps.commit.outputs.commit_hash }}
 
+      - name: Read release notes from the existing tag
+        if: inputs.existing_tag != ''
+        env:
+          EXISTING_TAG: ${{ inputs.existing_tag }}
+        run: |
+          git show "refs/tags/$EXISTING_TAG:docs/source/changelog/$EXISTING_TAG.md" > release-notes.md
+
       - name: Build a binary wheel and a source tarball
         id: build-wheel
         env:
-          NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
+          NEW_TAG: ${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
         run: |
           sudo rm -rf dist/ build/
           git fetch --tags
@@ -108,6 +124,7 @@ jobs:
           echo "wheel_filename=${WHEEL}" >> "$GITHUB_OUTPUT"
 
       - name: Publish distribution 📦 to PyPI
+        if: inputs.existing_tag == ''
         # We use PyPI trusted publishing rather than a PyPI API token.
         # See https://github.com/pypa/gh-action-pypi-publish/tree/release/v1/?tab=readme-ov-file#trusted-publishing.
         uses: pypa/gh-action-pypi-publish@release/v1
@@ -121,7 +138,7 @@ jobs:
       - name: Install doccmd from PyPI
         uses: nick-fields/retry@v4
         env:
-          RELEASE: ${{ steps.calver.outputs.release }}
+          RELEASE: ${{ inputs.existing_tag || steps.calver.outputs.release }}
         with:
           timeout_seconds: 5
           max_attempts: 50
@@ -137,13 +154,14 @@ jobs:
         id: homebrew-create
         uses: nick-fields/retry@v4
         env:
-          RELEASE: ${{ steps.calver.outputs.release }}
+          RELEASE: ${{ inputs.existing_tag || steps.calver.outputs.release }}
           HOMEBREW_FILENAME: ${{ steps.set-homebrew-filename.outputs.filename }}
         with:
-          timeout_seconds: 5
-          max_attempts: 50
+          timeout_seconds: 90
+          max_attempts: 3
           command: |
-            uv run --no-cache --with="doccmd==$RELEASE" --group=release poet --formula doccmd > "$HOMEBREW_FILENAME"
+            # poet still imports pkg_resources, which setuptools 81 removed.
+            uv run --no-cache --with="doccmd==$RELEASE" --with="setuptools==80.9.0" --group=release poet --formula doccmd > "$HOMEBREW_FILENAME"
 
       - name: Update Homebrew description
         id: update_homebrew_description
@@ -182,7 +200,7 @@ jobs:
       - name: Strip leading zeros from version for pre-commit
         id: calver_stripped
         env:
-          NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
+          NEW_TAG: ${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
         run: |
           tag="$NEW_TAG"
           # Strip leading zeros from each numeric segment (e.g., v2025.12.08.4 -> v2025.12.8.4)
@@ -194,7 +212,7 @@ jobs:
         uses: jacobtomlinson/gha-find-replace@v3
         with:
           find: (releases/download/)[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?
-          replace: ${1}${{ steps.tag_version.outputs.new_tag }}
+          replace: ${1}${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
           include: README.rst
           regex: true
 
@@ -230,7 +248,7 @@ jobs:
         uses: jacobtomlinson/gha-find-replace@v3
         with:
           find: (github:adamtheturtle/doccmd/)[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?
-          replace: ${1}${{ steps.tag_version.outputs.new_tag }}
+          replace: ${1}${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
           include: README.rst
           regex: true
 
@@ -245,7 +263,7 @@ jobs:
 
       - name: Update VERSION file for Nix flake
         env:
-          NEW_TAG: ${{ steps.tag_version.outputs.new_tag }}
+          NEW_TAG: ${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
         run: |
           echo "$NEW_TAG" > VERSION
 
@@ -277,9 +295,9 @@ jobs:
           # error if the artifact does not exist for some reason.
           artifacts: dist/doccmd-linux
           artifactErrorsFailBuild: true
-          tag: ${{ steps.tag_version.outputs.new_tag }}
+          tag: ${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
           makeLatest: true
-          name: Release ${{ steps.tag_version.outputs.new_tag }}
+          name: Release ${{ inputs.existing_tag || steps.tag_version.outputs.new_tag }}
           bodyFile: release-notes.md
 
   publish-docker:
