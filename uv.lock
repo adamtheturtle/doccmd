@@ -399,15 +399,15 @@ wheels = [
 
 [[package]]
 name = "cloup"
-version = "4.0.0"
+version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/05/e2/d41446c6195eff0db3b671ddb202e39f42f9ea7c0dd15cd43fbf5cf0d7f7/cloup-4.0.0.tar.gz", hash = "sha256:83b0870ee863bcc85129e40e1b208bcfdebe4cd2142e9ce1d0daf7d276cab038", size = 252135, upload-time = "2026-09-12T03:23:39.698Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/84/b1cfbe175f2b472fecb3b2e405bbea70fe7087458bd679ff93221dcb8874/cloup-4.1.0.tar.gz", hash = "sha256:4c0e2d61d1934c73037063d47284acc03c9933f3711cb071619aec33e19ba9db", size = 356617, upload-time = "2026-12-06T16:57:31.034Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2c/34/20224fd9d52e8ce7e3b319b5d6b7126da25e89d00cd1a5692b4b46ed2d26/cloup-4.0.0-py3-none-any.whl", hash = "sha256:0678744a3a2753e1d78dd3ea5c6e4cbbc3b41561fd7a7a7d075dbc8dad74f74f", size = 55776, upload-time = "2026-09-12T03:23:38.564Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/44/892ae35692d8d84dc8392a116a0d2cfddfa8e57f2019eed9356cef7e8737/cloup-4.1.0-py3-none-any.whl", hash = "sha256:c4757c8f099ba635f196eb11b9ba329b67dcb3c0b8c864513cca4def0b631838", size = 56071, upload-time = "2026-12-06T16:57:29.934Z" },
 ]
 
 [[package]]
