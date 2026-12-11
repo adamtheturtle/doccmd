@@ -487,4 +487,4 @@ See the `full documentation <https://adamtheturtle.github.io/doccmd/>`__.
    :target: https://github.com/adamtheturtle/doccmd/actions
 .. |PyPI| image:: https://badge.fury.io/py/doccmd.svg
    :target: https://badge.fury.io/py/doccmd
-.. |minimum-python-version| replace:: 3.10
+.. |minimum-python-version| replace:: 3.13
