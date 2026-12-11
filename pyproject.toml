@@ -46,7 +46,6 @@ dependencies = [
     # * It might have breaking changes
     # * It is not a direct dependency of the user
     "sybil-extras==2026.11.23",
-    "typing-extensions>=4.12.0",
 ]
 urls.Documentation = "https://adamtheturtle.github.io/doccmd/"
 urls.Source = "https://github.com/adamtheturtle/doccmd"
