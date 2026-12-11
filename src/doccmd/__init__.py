@@ -16,7 +16,7 @@ from enum import StrEnum, auto, unique
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from threading import Lock
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 from uuid import uuid4
 
 import charset_normalizer
@@ -64,7 +64,6 @@ from sybil_extras.languages import (
 from sybil_extras.parsers.mdx.attribute_grouped_source import (
     AttributeGroupedSourceParser as MdxAttributeGroupedSourceParser,
 )
-from typing_extensions import override
 
 if TYPE_CHECKING:
     from sybil.typing import Parser
