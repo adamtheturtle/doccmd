@@ -7136,3 +7136,82 @@ def test_temp_file_directories_are_cleaned_up(*, tmp_path: Path) -> None:
     assert sorted(path.name for path in source_dir.iterdir()) == [
         "example.rst",
     ]
+
+
+@karva.tags.parametrize(
+    arg_names="timeout",
+    arg_values=["0", "-1", "nan", "inf", "1e30"],
+)
+def test_invalid_timeout(*, timeout: str) -> None:
+    """Reject invalid deadlines before starting a command."""
+    result = CliRunner().invoke(
+        cli=main,
+        args=[
+            "--language",
+            "python",
+            "--command",
+            "cat",
+            "--timeout",
+            timeout,
+        ],
+        catch_exceptions=False,
+    )
+    usage_error = 2
+    assert result.exit_code == usage_error
+    assert "--timeout" in result.stderr
+
+
+@karva.tags.parametrize(
+    arg_names=("options", "prompt"),
+    arg_values=[
+        karva.param([], "", id="regular"),
+        karva.param(["--group-file"], "", id="group"),
+        karva.param([], ">>> ", id="pycon"),
+    ],
+)
+def test_command_timeout(
+    *, tmp_path: Path, options: list[str], prompt: str
+) -> None:
+    """Discard edits from a timed-out command and continue to the next
+    file.
+    """
+    slow = tmp_path / "first.rst"
+    fast = tmp_path / "second.rst"
+    content = textwrap.dedent(
+        text=f"""\
+        .. code-block:: python
+
+            {prompt}from pathlib import Path
+            {prompt}import time
+            {prompt}Path(__file__).write_text("changed", encoding="utf-8")
+            {prompt}time.sleep(10)
+        """
+    )
+    _ = slow.write_text(data=content, encoding="utf-8")
+    _ = fast.write_text(
+        data=".. code-block:: python\n\n    print('finished')\n",
+        encoding="utf-8",
+    )
+    command = Path(sys.executable).as_posix()
+    result = CliRunner().invoke(
+        cli=main,
+        args=[
+            "--language",
+            "python",
+            "--command",
+            command,
+            "--timeout",
+            "1.5",
+            "--continue-on-error",
+            *options,
+            str(object=slow),
+            str(object=fast),
+        ],
+        catch_exceptions=False,
+    )
+    assert result.exit_code == 1, result.output
+    assert f"Command '{command}' timed out after 1.5 seconds" in result.stderr
+    assert slow.name in result.stderr
+    assert "finished" in result.stdout
+    assert slow.read_text(encoding="utf-8") == content
+    assert set(tmp_path.iterdir()) == {slow, fast}

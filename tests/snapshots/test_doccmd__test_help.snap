@@ -221,6 +221,10 @@ Execution options:
                                   
                                   'detect': Automatically determine based on
                                   environment (default).  [default: DETECT]
+  --timeout SECONDS               Limit each command, including output
+                                  streaming, to a positive number of seconds.
+                                  Fractions are allowed. The default is
+                                  unlimited.
   --example-workers INTEGER RANGE
                                   Number of code blocks to evaluate concurrently
                                   within each document when `--no-write-to-file`

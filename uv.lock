@@ -539,7 +539,7 @@ requires-dist = [
     { name = "dulwich", specifier = ">=0.22.1" },
     { name = "pygments", specifier = ">=2.18.0" },
     { name = "sybil", specifier = ">=9.3.0,<11.0.0" },
-    { name = "sybil-extras", specifier = "==2026.11.23" },
+    { name = "sybil-extras", specifier = "==2026.12.14" },
 ]
 
 [package.metadata.requires-dev]
@@ -2187,18 +2187,18 @@ wheels = [
 
 [[package]]
 name = "sybil-extras"
-version = "2026.11.23"
+version = "2026.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
     { name = "markdown-it-py" },
     { name = "myst-parser" },
     { name = "sybil" },
-    { name = "typing-extensions" },
+    { name = "unopt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a4/dc/ed9fd93150c0d79beffbabe326a75d9df20dcf5b88713cbb441d63817bd4/sybil_extras-2026.11.23.tar.gz", hash = "sha256:f815774d360f0a2efba74b2d548b6b2aa893c41ebaf8dbcdc7e72297447e570c", size = 132221, upload-time = "2026-11-23T12:12:43.551Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/89/c1e5ed36e323f757888970b9aeb80d9063247b9188f4297b951146b69f43/sybil_extras-2026.12.14.tar.gz", hash = "sha256:4ffb067df2db20ccf1154b978145bca87657ab559d98fc9caa9f20ca5de817b0", size = 172720, upload-time = "2026-12-14T13:35:42.511Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/88/45/5b9e10fe3d420596b419395fdcb5c386ca964ea1b1497cd25e4d30169571/sybil_extras-2026.11.23-py3-none-any.whl", hash = "sha256:8a4f52a1b7a67cc3cf9c624b3b23cb3a70b3a7b4c80793bdf666ad508bb20132", size = 92106, upload-time = "2026-11-23T12:12:42.276Z" },
+    { url = "https://files.pythonhosted.org/packages/1d/25/cfe0fa57128ec867d5200b2d0a5a35613433ab861a544a4f803e7799316a/sybil_extras-2026.12.14-py3-none-any.whl", hash = "sha256:1968805d28f3d664bf4436bbeb8b1479972b77efe10facf6204c6af48c9b0648", size = 95846, upload-time = "2026-12-14T13:35:40.991Z" },
 ]
 
 [[package]]
@@ -2364,6 +2364,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ff/50/0195198eb1d75bab716bb0a813abea4cc394bfa17a92a189f021a34859af/typing_inspection-0.4.5.tar.gz", hash = "sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7", size = 81194, upload-time = "2026-11-04T14:13:23.774Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl", hash = "sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39", size = 14874, upload-time = "2026-11-04T14:13:22.616Z" },
+]
+
+[[package]]
+name = "unopt"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cf/99/82b557594538ac52d8240dec962a8555aeb7da5ba1f664c28a1da58f6b94/unopt-0.3.0.tar.gz", hash = "sha256:7d9de68d44b6390c67727def1ece0f8ebcbfeb8bcf622db11e05e7a0ac8384e4", size = 3808, upload-time = "2026-07-24T04:44:46.018Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a4/6c/c4ff11374270a91c8e20d162a25ee483b9ff37c34a5ac8b50392bd0235f6/unopt-0.3.0-py3-none-any.whl", hash = "sha256:b1fa0fd51c4fdf504add9685b25bd617e0b054f3cc12763edce488a70c4cc7ff", size = 3784, upload-time = "2026-07-24T04:44:45.003Z" },
 ]
 
 [[package]]

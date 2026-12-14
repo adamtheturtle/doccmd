@@ -90,6 +90,17 @@ Plain ``python`` blocks are processed without stripping.
 
 .. include:: file-names-and-linter-ignores.rst
 
+Limiting command execution time
+-------------------------------
+
+Use :option:`doccmd --timeout` to set a time limit for each command, including the time spent reading its output.
+For example, ``doccmd --language python --command python --timeout 2.5 README.rst`` allows each Python block up to 2.5 seconds.
+Grouped blocks share one command and one time limit.
+By default, commands can run indefinitely.
+
+If a command times out, ``doccmd`` stops the command and its descendants, discards edits from that invocation and reports a failure.
+Use ``--continue-on-error`` to keep processing other files.
+
 Running commands in parallel
 ----------------------------
 
