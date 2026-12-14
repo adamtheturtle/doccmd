@@ -518,7 +518,7 @@ jobs:
           shell: bash
           command: |
             normalized_version=$(echo "$NEW_TAG" | sed -E 's/\.0+([0-9])/.\1/g')
-            pip index versions doccmd | grep -wq "$normalized_version"
+            pip index versions doccmd --python-version 3.13 | grep -wq "$normalized_version"
 
       - name: Create requirements file
         shell: bash
