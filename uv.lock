@@ -581,7 +581,7 @@ dev = [
     { name = "sphinx-click", specifier = "==6.2.0" },
     { name = "sphinx-copybutton", specifier = "==0.5.2" },
     { name = "sphinx-inline-tabs", specifier = "==2025.12.21.14" },
-    { name = "sphinx-lint", specifier = "==1.0.2" },
+    { name = "sphinx-lint", specifier = "==1.1.0" },
     { name = "sphinx-pyproject", specifier = "==0.3.0" },
     { name = "sphinx-substitution-extensions", specifier = "==2026.10.9" },
     { name = "sphinxcontrib-spelling", specifier = "==8.0.2" },
@@ -2034,15 +2034,15 @@ wheels = [
 
 [[package]]
 name = "sphinx-lint"
-version = "1.0.2"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "polib" },
     { name = "regex" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8a/19/9258497fee6e2a0bdb93e8ecea6ef6864afb5d83e996a1606a853f96c658/sphinx_lint-1.0.2.tar.gz", hash = "sha256:4e7fc12f44f750b0006eaad237d7db9b1d8aba92adda9c838af891654b371d35", size = 36870, upload-time = "2025-11-19T08:28:12.269Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c7/c2/76aae8bf38bae3dc8b3fef7e59f06f286778c269c1f0eba88606c77fb7de/sphinx_lint-1.1.0.tar.gz", hash = "sha256:20447e71e1fe647d3d2f36b95bdf9877336e1f1749ff70e58fc5c2ec7b2c5018", size = 41296, upload-time = "2026-12-09T18:27:54.227Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/62/f29a2988ff706ac01d3c63d0b4cc4ed62d2c83b447916e0317790ca156cf/sphinx_lint-1.0.2-py3-none-any.whl", hash = "sha256:edcd0fa4d916386c5a3ef7ef0f5136f0bb4a15feefc83c1068ba15bc16eec652", size = 20670, upload-time = "2025-11-19T08:28:10.656Z" },
+    { url = "https://files.pythonhosted.org/packages/20/e9/420246e65a82f3a63c555184007e64bc644a2a498f70b624f5e36594b554/sphinx_lint-1.1.0-py3-none-any.whl", hash = "sha256:7dd339dcca2246272db9e50f56a80f46922c885b45aee59655f0c068cdeb549d", size = 22253, upload-time = "2026-12-09T18:27:52.94Z" },
 ]
 
 [[package]]

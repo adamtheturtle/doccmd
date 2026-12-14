@@ -94,7 +94,7 @@ dev = [
     "sphinx-click==6.2.0",
     "sphinx-copybutton==0.5.2",
     "sphinx-inline-tabs==2025.12.21.14",
-    "sphinx-lint==1.0.2",
+    "sphinx-lint==1.1.0",
     "sphinx-pyproject==0.3.0",
     "sphinx-substitution-extensions==2026.10.9",
     "sphinxcontrib-spelling==8.0.2",
