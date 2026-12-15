@@ -576,7 +576,7 @@ dev = [
     { name = "ruff", specifier = "==0.17.7" },
     { name = "shellcheck-py", specifier = "==0.11.0.1" },
     { name = "shfmt-py", specifier = "==4.3.0" },
-    { name = "snapper-fmt", specifier = "==0.11.10" },
+    { name = "snapper-fmt", specifier = "==0.12.0" },
     { name = "sphinx", specifier = ">=8.1.3" },
     { name = "sphinx-click", specifier = "==6.2.0" },
     { name = "sphinx-copybutton", specifier = "==0.5.2" },
@@ -1925,15 +1925,15 @@ wheels = [
 
 [[package]]
 name = "snapper-fmt"
-version = "0.11.10"
+version = "0.12.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/19/47/cc5ea7a3cbd25507f11b773e4be2a61d2092fe8ea31ffa2472fd8d245319/snapper_fmt-0.11.10.tar.gz", hash = "sha256:cb13587c7d05bb331a60847566ad7c12217904ad5138e7c93d98ef96af219585", size = 523759, upload-time = "2026-10-11T13:35:30.856Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/49/f4/8f224e4167e7e5b89426096e6526eb2000a7461aa23b3ed6c129933f95db/snapper_fmt-0.12.0.tar.gz", hash = "sha256:7da5505d3d6f0755ba68cae322bf8fd7eba3cbc89ab174034feffdaa6cc9cdea", size = 645594, upload-time = "2026-12-09T03:18:41.303Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/bb/fe34010f60b7ce7c4c04418709953ea9d2c8ea3a4dc488791fa7dcda7dfa/snapper_fmt-0.11.10-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:ebf5a0bda176bc16b360b635c4d2df055e6bd0569a05d9cceab99dd05f4d78ee", size = 16997912, upload-time = "2026-10-11T13:35:18.644Z" },
-    { url = "https://files.pythonhosted.org/packages/a9/b5/1e4af7bae31aa70c5314aab9c0ab49ed124322fa850303347b596f151e20/snapper_fmt-0.11.10-py3-none-macosx_11_0_arm64.whl", hash = "sha256:a36e2dc8b6324923954a981287e38e64eb2932dc294a1990c1371a9e2120ccc8", size = 15925753, upload-time = "2026-10-11T13:35:21.467Z" },
-    { url = "https://files.pythonhosted.org/packages/8c/2f/b1850fb953e1df041e395e4d8bb555267db0c665c4a79bdd52223ec5432a/snapper_fmt-0.11.10-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:29a602e1c04a17fa78056615de60791490e1c16a7c7a3f0d6f1053dea820292f", size = 17736351, upload-time = "2026-10-11T13:35:24.02Z" },
-    { url = "https://files.pythonhosted.org/packages/62/13/f19f4b655bbecbc7a6eda991e4a5d789c9a57d90db2063e6d2be8bc47af6/snapper_fmt-0.11.10-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:1652072407e0ec935c2d49dbd12dc5efc45d820622658843d68f68312fdf7d3c", size = 16235949, upload-time = "2026-10-11T13:35:26.417Z" },
-    { url = "https://files.pythonhosted.org/packages/a1/af/311841b4e93ec81a9f260cf0f0eaac76d7b5161e570e1eba9a97dc301fc0/snapper_fmt-0.11.10-py3-none-win_amd64.whl", hash = "sha256:706d6038e69b2aa45d63389f29cb17c34d5ee440a146b9fc89861bc3dce2c20d", size = 18084127, upload-time = "2026-10-11T13:35:28.692Z" },
+    { url = "https://files.pythonhosted.org/packages/78/bb/19e8f415eb6eb70e15c451a7a24ccfaad52f67bf4b52326899bbc300458e/snapper_fmt-0.12.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:93cb5528e5a4d148c1c5092ccffb362f04724a1e8e094877885fa31c79d8e86b", size = 17283658, upload-time = "2026-12-09T03:18:29.213Z" },
+    { url = "https://files.pythonhosted.org/packages/62/11/68dfd228c35c14f8f511ba9c82d520a4f2a202a252195375c0c25b2f4520/snapper_fmt-0.12.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:94bb7cf80ae37fda4ccd98be5798b1e7df7247d4ff59563a93de2f3d033e1fad", size = 16160886, upload-time = "2026-12-09T03:18:31.736Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/b5/b0822b28c19b2baa1b37082681393d2fdffaedbd510132203437aa7c16d5/snapper_fmt-0.12.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:10b52a800808ba2343bf0f8ed6ee010221eca78f5f2178a9918b8e3abbba612a", size = 17917908, upload-time = "2026-12-09T03:18:34.213Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/65/1e73d897cf818acfac236b0e6052bac15d2264215939c31a76489deb0804/snapper_fmt-0.12.0-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:a1b41035b2469e44f8436ecf4acc7597875d6c6b4a2c84abb1874004bac53077", size = 16426622, upload-time = "2026-12-09T03:18:36.167Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/94/1a051b1c58878e4aced71b95787a115d711e986e7309ba560460c7bef389/snapper_fmt-0.12.0-py3-none-win_amd64.whl", hash = "sha256:3a908823320cbd15f99fe68a5eefb0f255d9e2d07385c33420bc68c25f9193ef", size = 18484208, upload-time = "2026-12-09T03:18:38.601Z" },
 ]
 
 [[package]]
