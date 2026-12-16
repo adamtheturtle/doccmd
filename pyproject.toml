@@ -68,7 +68,7 @@ dev = [
     "mypy-pytest-parametrize==2026.12.12",
     "mypy-strict-kwargs==2026.10.19",
     "myst-parser==5.2.0",
-    "no-defaults==2026.9.1",
+    "no-defaults==2026.12.12",
     "no-tuple-returns==2026.12.7",
     "patch-linter==1.0.0",
     "prek==0.6.1",
