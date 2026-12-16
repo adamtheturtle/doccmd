@@ -96,7 +96,7 @@ dev = [
     "sphinx-inline-tabs==2025.12.21.14",
     "sphinx-lint==1.1.0",
     "sphinx-pyproject==0.3.0",
-    "sphinx-substitution-extensions==2026.10.9",
+    "sphinx-substitution-extensions==2026.12.12",
     "sphinxcontrib-spelling==8.0.2",
     # ``sphinxcontrib-towncrier`` renders unreleased news fragments
     # as Markdown in docs/source/unreleased.md during Sphinx builds.
