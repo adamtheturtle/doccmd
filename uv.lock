@@ -555,7 +555,7 @@ dev = [
     { name = "interrogate", specifier = "==1.7.0" },
     { name = "karva", marker = "python_full_version < '3.16'", specifier = "==0.0.1a14" },
     { name = "mypy", specifier = "==2.4.1" },
-    { name = "mypy-pytest-parametrize", specifier = "==2026.10.5.1" },
+    { name = "mypy-pytest-parametrize", specifier = "==2026.12.12" },
     { name = "mypy-strict-kwargs", specifier = "==2026.10.19" },
     { name = "myst-parser", specifier = "==5.2.0" },
     { name = "no-defaults", specifier = "==2026.9.1" },
@@ -1169,16 +1169,15 @@ wheels = [
 
 [[package]]
 name = "mypy-pytest-parametrize"
-version = "2026.10.5.1"
+version = "2026.12.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mypy" },
     { name = "pytest" },
-    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c4/68/5f9e34edc922b6e29e94e4857d2593e6db89474afc829849cbd19ef72ff1/mypy_pytest_parametrize-2026.10.5.1.tar.gz", hash = "sha256:c8b2ec94c216260ee3b1bf942574b9e5e7f1960245418fe491bf658b9acc733e", size = 29198, upload-time = "2026-10-05T17:06:32.582Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b6/a5/133b2c6aa4a84627fed165433dff302dac1915df2b88b2fa6391e2552e5c/mypy_pytest_parametrize-2026.12.12.tar.gz", hash = "sha256:c538cf1448db235bd36821c5390dd46620ef8c0327fdae6cbbc53d96a65fa90d", size = 63033, upload-time = "2026-12-12T21:41:43.211Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/78/203545c44cd67b10e24f0d6946b902366e38dc38e171e8c0ada065088d79/mypy_pytest_parametrize-2026.10.5.1-py3-none-any.whl", hash = "sha256:46963da42e30f35e05fc6b2508aa9167761de67836490a5cf5ed9c563946fa54", size = 9304, upload-time = "2026-10-05T17:06:31.378Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/87/af8e0e3c29901c889406a3d2680a21f64ef79f704136402e95561ead8e03/mypy_pytest_parametrize-2026.12.12-py3-none-any.whl", hash = "sha256:e82c9a94d666fcf6171f5647bf08ea0ff22cf7fd34746d10f271da098dcbbf6d", size = 9303, upload-time = "2026-12-12T21:41:42.253Z" },
 ]
 
 [[package]]
