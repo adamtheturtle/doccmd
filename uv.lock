@@ -351,15 +351,15 @@ wheels = [
 
 [[package]]
 name = "click-compose"
-version = "2026.9.16.1"
+version = "2026.12.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
     { name = "click" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4b/d2/e20f646d494df34e6c8fe5f13480910158cea85d414322f6823c4d9c8cce/click_compose-2026.9.16.1.tar.gz", hash = "sha256:b1416164b558f4e3fbf40b3684c64559bbad708b69303910f4f605d0efc08e45", size = 24654, upload-time = "2026-09-16T21:20:28.68Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9f/2a/95e51c83553afda124634d5621440481534fb74a9c9b4b30cb2e08ce4349/click_compose-2026.12.12.tar.gz", hash = "sha256:241d669218e35c7b01d730fee4f73080f4dfd048c7c4432a3cee1e440051b9ba", size = 59474, upload-time = "2026-12-12T21:30:37.486Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/13/39/8141061e7aea59126c36444544fab7dd89eb3df00bb3764108e32207ecac/click_compose-2026.9.16.1-py3-none-any.whl", hash = "sha256:259fe12e96702d70287db2b3c99346c6c9232ff5cad17f73c08f659603d4baa2", size = 4945, upload-time = "2026-09-16T21:20:27.207Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/69/84c5c3598a706367789cc0ac48c5f4f4a1d92426e0e3d0246fdc6f1b9f3a/click_compose-2026.12.12-py3-none-any.whl", hash = "sha256:372f6ab15d7ad672be1028229873862f7e4ac5b6763686864fdb41b7d5f7f82c", size = 5197, upload-time = "2026-12-12T21:30:36.386Z" },
 ]
 
 [[package]]
