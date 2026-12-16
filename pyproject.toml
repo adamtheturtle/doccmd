@@ -101,7 +101,7 @@ dev = [
     # ``sphinxcontrib-towncrier`` renders unreleased news fragments
     # as Markdown in docs/source/unreleased.md during Sphinx builds.
     "sphinxcontrib-towncrier==0.5.0a0",
-    "strict-kwargs==2026.12.7.post4",
+    "strict-kwargs==2026.12.12",
     "towncrier==26.9.0",
     "ty==1.4.0",
     "types-pygments==2.21.0.20261122",
