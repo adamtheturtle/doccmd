@@ -583,7 +583,7 @@ dev = [
     { name = "sphinx-inline-tabs", specifier = "==2025.12.21.14" },
     { name = "sphinx-lint", specifier = "==1.1.0" },
     { name = "sphinx-pyproject", specifier = "==0.3.0" },
-    { name = "sphinx-substitution-extensions", specifier = "==2026.10.9" },
+    { name = "sphinx-substitution-extensions", specifier = "==2026.12.12" },
     { name = "sphinxcontrib-spelling", specifier = "==8.0.2" },
     { name = "sphinxcontrib-towncrier", specifier = "==0.5.0a0" },
     { name = "strict-kwargs", specifier = "==2026.12.12" },
@@ -2059,18 +2059,17 @@ wheels = [
 
 [[package]]
 name = "sphinx-substitution-extensions"
-version = "2026.10.9"
+version = "2026.12.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beartype" },
     { name = "docutils" },
     { name = "myst-parser" },
     { name = "sphinx" },
-    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d2/e5/1572723fdaa9a721c55bc6bc0c19f26d806d050c5d71a07fa159ec648c6f/sphinx_substitution_extensions-2026.10.9.tar.gz", hash = "sha256:8778fbb7816199238a3cd2df3acb01e9d99f792a9c9d9456f03704e79285d5ad", size = 47338, upload-time = "2026-10-09T16:26:17.061Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/d9/2e32b95d770d850cbbbbb6202c80bd7c4af236ee5dbb95bbd52e0d022b39/sphinx_substitution_extensions-2026.12.12.tar.gz", hash = "sha256:9c369bae7383edbc4a0de6da195e39961d5c7b025649302f69f517d21cca676e", size = 82736, upload-time = "2026-12-12T21:18:56.377Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/b9/1187b721eadfee3819f310c6c5bd449b6244738f2988068a537b40a13173/sphinx_substitution_extensions-2026.10.9-py3-none-any.whl", hash = "sha256:e1b9365f462eaaaca50dd80f21504255345a08ce980a8b10c35be5afd972e73d", size = 12062, upload-time = "2026-10-09T16:26:15.895Z" },
+    { url = "https://files.pythonhosted.org/packages/24/67/91bcfec626e126e4e6d289330fc1f3ab985db3f9a54120968b67978b265c/sphinx_substitution_extensions-2026.12.12-py3-none-any.whl", hash = "sha256:472b2622a6268d198bf99e0284eb35e05595408ed2fb3311a28713bb1a159024", size = 13015, upload-time = "2026-12-12T21:18:55.259Z" },
 ]
 
 [[package]]
