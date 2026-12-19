@@ -338,6 +338,7 @@ hooks = [
   {
     id = "format-dedent", groups = ["lint-pre-commit"],
     name = "Format multiline strings with dedent",
+    # Install only the formatter so this hook can run without building the project.
     entry = "uv run --locked --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write --keyword-argument --line-length 79",
     language = "python",
     additional_dependencies = ["uv==0.14.0"],
@@ -655,6 +656,7 @@ uv run --group=dev doccmd --language=python --no-pad-file --no-pad-groups --comm
     id = "uv-lock", groups = ["lint-pre-commit"],
     priority = 510,
     name = "uv lock",
+    # Use uv lock directly so checking for drift cannot refresh the lockfile.
     entry = "uv lock --locked",
     language = "python",
     pass_filenames = false,
@@ -685,6 +687,7 @@ hooks = [
   {
     id = "fixit", groups = ["lint-pre-commit"],
     name = "Check Python code with Fixit",
+    # Fixit requires Click <8.2. Its own lockfile keeps that cap out of dev.
     entry = "uv run --project .github/fixit --locked --isolated fixit lint src docs tests",
     language = "python",
     pass_filenames = false,
