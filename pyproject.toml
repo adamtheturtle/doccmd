@@ -78,7 +78,7 @@ dev = [
     "pygments==2.21.0",
     "pylint[spelling]==4.2.0",
     "pylint-per-file-ignores==4.0.0",
-    "pyproject-fmt==2.31.5",
+    "pyproject-fmt==2.31.6",
     "pyrefly==1.5.3",
     "pyright==1.1.414",
     "pyroma==5.0.1",
