@@ -563,7 +563,7 @@ dev = [
     { name = "patch-linter", specifier = "==1.0.0" },
     { name = "prek", specifier = "==0.6.1" },
     { name = "pydoclint", specifier = "==0.12.0" },
-    { name = "pydocstringformatter", specifier = "==1.0.0" },
+    { name = "pydocstringformatter", specifier = "==1.0.1" },
     { name = "pydocstyle", specifier = "==6.3" },
     { name = "pygments", specifier = "==2.21.0" },
     { name = "pylint", extras = ["spelling"], specifier = "==4.2.0" },
@@ -1454,11 +1454,11 @@ wheels = [
 
 [[package]]
 name = "pydocstringformatter"
-version = "1.0.0"
+version = "1.0.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0f/c9/435887301c667ddcf1ed524ba82ff0998c280077f4987da6f3f72cb43778/pydocstringformatter-1.0.0.tar.gz", hash = "sha256:0c2bc5e200ff118feab96c204b1f69ddb604832e177b26b598939e0e6913dcd0", size = 29543, upload-time = "2026-07-04T16:39:24.544Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/31/81/e8e84058c094a270f4eefbcd22a5c3ff320f8f717f694813a167ff2622cc/pydocstringformatter-1.0.1.tar.gz", hash = "sha256:b437b4e6357a1d64ba51a6e43528ae5bc36b9708b67139554d3239ecd99e1686", size = 30605, upload-time = "2026-12-16T19:50:24.583Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2d/ee/8acba0b2f928bd046ce06eef9c8f0450a3c25711f17b8362e6ed9b473da7/pydocstringformatter-1.0.0-py3-none-any.whl", hash = "sha256:3f625f91798b14ee7c4fc8e1628c2d040390e32efa76f05ef14838e9bc2d1724", size = 30188, upload-time = "2026-07-04T16:39:23.095Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/71/65c9dcbf132626c101253ff5855bad7ccc24f55ab48ba79d22eb188b86a7/pydocstringformatter-1.0.1-py3-none-any.whl", hash = "sha256:b29f66f366081e4b826c590281a64361562606d2d7afd26c77d9c16d945ea134", size = 30837, upload-time = "2026-12-16T19:50:23.172Z" },
 ]
 
 [[package]]
