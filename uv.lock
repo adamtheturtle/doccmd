@@ -364,14 +364,14 @@ wheels = [
 
 [[package]]
 name = "cloup"
-version = "4.1.0"
+version = "4.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bf/84/b1cfbe175f2b472fecb3b2e405bbea70fe7087458bd679ff93221dcb8874/cloup-4.1.0.tar.gz", hash = "sha256:4c0e2d61d1934c73037063d47284acc03c9933f3711cb071619aec33e19ba9db", size = 356617, upload-time = "2026-12-06T16:57:31.034Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/15/97/330a4dc3bb69cfee6a2934e74e67fc51c91edc730dc0d77f4d8f9cac7f5d/cloup-4.1.1.tar.gz", hash = "sha256:2e498b1b0e6fcb9bada23ee321146d5388077ecd08eab0b4e63420accb4ea905", size = 356636, upload-time = "2026-12-20T18:52:28.048Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/44/892ae35692d8d84dc8392a116a0d2cfddfa8e57f2019eed9356cef7e8737/cloup-4.1.0-py3-none-any.whl", hash = "sha256:c4757c8f099ba635f196eb11b9ba329b67dcb3c0b8c864513cca4def0b631838", size = 56071, upload-time = "2026-12-06T16:57:29.934Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/c7/cdea98121843f127273bf8b7e0e032bc17c6e8a18732307de6b7adaa1c38/cloup-4.1.1-py3-none-any.whl", hash = "sha256:9a2652bd47062e4766e54c8306705f957943a7376b629c42566d360fd487022f", size = 56082, upload-time = "2026-12-20T18:52:26.978Z" },
 ]
 
 [[package]]
