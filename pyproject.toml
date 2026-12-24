@@ -76,7 +76,7 @@ dev = [
     "pydocstringformatter==1.0.1",
     "pydocstyle==6.3",
     "pygments==2.21.0",
-    "pylint[spelling]==4.2.0",
+    "pylint[spelling]==4.2.1",
     "pylint-per-file-ignores==4.0.0",
     "pyproject-fmt==2.31.6",
     "pyrefly==1.5.3",
