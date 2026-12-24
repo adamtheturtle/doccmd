@@ -368,7 +368,6 @@ ignore = [
     "prek.toml",
     "spelling_private_dict.txt",
     "src/*/_setuptools_scm_version.py",
-    "styles/snapper/**",
     "tests",
     "tests-pylintrc",
     "tests/**",
