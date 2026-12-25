@@ -46,7 +46,7 @@ jobs:
           echo "PREK_HOME=$RUNNER_TEMP/prek-nixfmt" >> "$GITHUB_ENV"
 
       - name: Lint
-        uses: j178/prek-action@v3.1.2
+        uses: j178/prek-action@v3.1.3
         with:
           prek-version: 0.6.0
           extra-args: >-
