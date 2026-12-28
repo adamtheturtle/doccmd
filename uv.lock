@@ -562,7 +562,7 @@ dev = [
     { name = "no-tuple-returns", specifier = "==2026.12.16" },
     { name = "patch-linter", specifier = "==1.0.0" },
     { name = "prek", specifier = "==0.6.2" },
-    { name = "pydoclint", specifier = "==0.12.0" },
+    { name = "pydoclint", specifier = "==0.12.1" },
     { name = "pydocstringformatter", specifier = "==1.0.1" },
     { name = "pydocstyle", specifier = "==6.3" },
     { name = "pygments", specifier = "==2.21.0" },
@@ -1441,15 +1441,15 @@ wheels = [
 
 [[package]]
 name = "pydoclint"
-version = "0.12.0"
+version = "0.12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "docstring-parser-fork" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9b/f7/ae03ad83f47dfee8a468544e4b77b254940299b15f9710e00450a5034729/pydoclint-0.12.0.tar.gz", hash = "sha256:ac061ae24381547e41d5a45044a1f88c87a54541b67ec959bd5160c69256482c", size = 255216, upload-time = "2026-10-28T06:48:34.428Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/da/47/b2cf8b87fedd344050d0410bcf6193d3055e77d9a1eb85a3e57272b9f2ee/pydoclint-0.12.1.tar.gz", hash = "sha256:57db9d1cb6adcca5abc861b56bb0acefbf4fe49346ef15b28f9dfff3e641bc9e", size = 280303, upload-time = "2026-12-24T08:17:49.715Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6e/45/9aea4898fcfbb3ed973eb23f6b83c677bb8bcecb59e9681fae6da82bb3be/pydoclint-0.12.0-py3-none-any.whl", hash = "sha256:28f5763a865cb19b54883dfe68b05b01d2c2fc2e8d59dcf424cc345bc976a689", size = 99545, upload-time = "2026-10-28T06:48:33.34Z" },
+    { url = "https://files.pythonhosted.org/packages/20/dc/fd89109eb052b7fcffe9f2bdea4d8158aa612806566fd6864606bd1e1548/pydoclint-0.12.1-py3-none-any.whl", hash = "sha256:b4db1244f981ca5ea4658d7969861dd8090a5ea0fd7a72bcff0bd9c15095fdcf", size = 102967, upload-time = "2026-12-24T08:17:48.816Z" },
 ]
 
 [[package]]
