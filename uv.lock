@@ -634,15 +634,15 @@ wheels = [
 
 [[package]]
 name = "domdf-python-tools"
-version = "3.11.0"
+version = "3.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "natsort" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/da/5b/7e881abe89982fcf74a405e2b1eef22122ad463d82340aaadc9818a13dfc/domdf_python_tools-3.11.0.tar.gz", hash = "sha256:518ac47b27a799a72b01377f21588e41550a59918c25a74fb55fc7d15fbb2434", size = 105820, upload-time = "2026-10-22T14:09:57.224Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4f/2a/5ef830d5442f1748a873cc1ba0a3539287d365cf0971a1006cd0685b05ea/domdf_python_tools-3.11.1.tar.gz", hash = "sha256:5c011fbd891cc6fdc47445fdc7cea56a0b0bd2c93bf68d8d0e6317bc1542e529", size = 105869, upload-time = "2026-12-26T11:27:58.349Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c0/a8/a913c670a4e15140510add5c0ac9bba85cff7d0a733296ce3b4b9fd76095/domdf_python_tools-3.11.0-py3-none-any.whl", hash = "sha256:561ac19b452cdfee01121f50117a338d03c51b36084d2f9617651113eec6aac8", size = 133717, upload-time = "2026-10-22T14:09:55.867Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/58/03e2ddbf536884b197704f68f587902a1be3ca39b93141c0289b01102e13/domdf_python_tools-3.11.1-py3-none-any.whl", hash = "sha256:583865c3ea13274ed28a52b7f8cbafe12aa028aac0a6bacbbc90b91a41778726", size = 133745, upload-time = "2026-12-26T11:27:57.416Z" },
 ]
 
 [[package]]
